@@ -1,0 +1,6 @@
+{
+  "name": "Student X Hub",
+  "description": "Free Discord community for Indian students in Class 8–12 and college. Daily Unstop quizzes, hackathons, student perks, and AI/dev opportunities with zero spam.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student X Hub — Free Discord Community for Indian Students</title>
+    <meta
+      name="description"
+      content="Join Student X Hub on Discord. Daily free Unstop quizzes, hackathons, student perks, and AI/dev opportunities for Class 8–12 and college students in India. Zero spam."
+    />
+    <meta
+      name="keywords"
+      content="student discord india, unstop quizzes discord, hackathons for students india, class 8 to 12 opportunities, free certificates for students, student x hub"
+    />
+    <meta name="author" content="Naitik Agarwal" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#070B10" id="theme-color-meta" />
+
+    <!-- Vector Favicon (zero raster images) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://studentxhub.netlify.app/" id="canonical-link" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Student X Hub" />
+    <meta property="og:title" content="Student X Hub — Grow Together" />
+    <meta
+      property="og:description"
+      content="Daily free Unstop quizzes, hackathons, swag drops & student builds for Class 8–12 and college students in India. Zero spam."
+    />
+    <meta property="og:url" content="https://studentxhub.netlify.app/" id="og-url-meta" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Student X Hub — Grow Together" />
+    <meta
+      name="twitter:description"
+      content="Daily free Unstop quizzes, hackathons, swag drops & student builds for Class 8–12 and college students in India."
+    />
+
+    <!-- Typography: Bricolage Grotesque (Display) + DM Sans (Body) + JetBrains Mono (Structured Data) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Pre-paint theme initialization to prevent flash of wrong theme -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('sxh-theme');
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+          var root = document.documentElement;
+          if (theme === 'dark') {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+          var meta = document.getElementById('theme-color-meta');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#070B10' : '#F5F8FA');
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Evergreen Structured Data (WebSite, Organization, FAQPage — no expiring Event schema) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Student X Hub",
+            "url": "https://studentxhub.netlify.app/",
+            "description": "Free Discord community for Class 8–12 and college students in India sharing daily Unstop quizzes, hackathons, swag drops, and AI/dev opportunities."
+          },
+          {
+            "@type": "Organization",
+            "name": "Student X Hub",
+            "url": "https://studentxhub.netlify.app/",
+            "sameAs": [
+              "https://discord.gg/3NdzH5eqp5",
+              "https://na1t1k.vercel.app"
+            ],
+            "founder": {
+              "@type": "Person",
+              "name": "Naitik Agarwal",
+              "url": "https://na1t1k.vercel.app"
+            },
+            "description": "A student-led, zero-spam Discord hub curating daily free competitions, hackathons, certificates, and student perks across India."
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is Student X Hub completely free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, 100% free to join and use. No paid tiers or hidden fees."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who can join?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Students from Class 8–12 (ages 13+ per Discord Terms of Service) and college students across India."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is it safe for younger students?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The server uses Discord Community Mode, built-in AutoMod (blocking spam, suspicious links, and flagged words), and strict PG/SFW rules against unsolicited DMs or sharing private personal info."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are the opportunities genuine and transparent?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Every opportunity links directly to the official platform (such as Unstop). Any referral or partner drops (like CampusCrew) are transparently disclosed with #ad or #collab."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
