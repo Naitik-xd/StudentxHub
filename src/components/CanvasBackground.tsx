@@ -304,6 +304,7 @@ function updatePaletteUniforms(
   palette: LayerPaletteStages,
   scrollProg: number,
   lightMix: number,
+  isMobile: boolean,
 ) {
   const s01 = smoothstep(0.0, 0.5, scrollProg);
   const s12 = smoothstep(0.5, 1.0, scrollProg);
@@ -327,11 +328,14 @@ function updatePaletteUniforms(
     targets[idx].copy(_cDark).lerp(_cLight, lightMix);
   }
 
-  material.uniforms.uOpacity.value = THREE.MathUtils.lerp(
+  const baseOpacity = THREE.MathUtils.lerp(
     palette.darkOpacity,
     palette.lightOpacity,
     lightMix,
   );
+  const mobileScale = isMobile ? THREE.MathUtils.lerp(0.52, 0.44, lightMix) : 1.0;
+
+  material.uniforms.uOpacity.value = baseOpacity * mobileScale;
   material.uniforms.uLightMix.value = lightMix;
 }
 
@@ -401,10 +405,10 @@ function Canvas2DFallback() {
       const isMobile = w < 768;
       const anchorX =
         side === 'right'
-          ? w * (isMobile ? 0.93 : 0.935)
-          : w * (isMobile ? 0.04 : 0.065);
-      const spread = (isMobile ? 42 : 95) * (layer === 'back' ? 1.15 : 0.85);
-      const strands = isMobile ? 16 : 24;
+          ? w * (isMobile ? 0.99 : 0.935)
+          : w * (isMobile ? 0.01 : 0.065);
+      const spread = (isMobile ? 28 : 95) * (layer === 'back' ? 1.15 : 0.85);
+      const strands = isMobile ? 14 : 24;
       const colors = samplePalette(palette, scrollCur, lightMix);
       const grad = ctx.createLinearGradient(0, 0, 0, h);
       grad.addColorStop(0, colors[0]);
@@ -413,7 +417,8 @@ function Canvas2DFallback() {
 
       const baseOpacity =
         THREE.MathUtils.lerp(palette.darkOpacity, palette.lightOpacity, lightMix) *
-        (layer === 'back' ? 0.32 : 0.42);
+        (layer === 'back' ? 0.32 : 0.42) *
+        (isMobile ? 0.55 : 1);
 
       ctx.strokeStyle = grad;
       ctx.lineCap = 'round';
@@ -492,6 +497,7 @@ function Canvas2DFallback() {
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
       <canvas ref={canvasRef} className="block h-full w-full" />
+      <div className="sxh-mobile-readability-scrim absolute inset-0 md:hidden" />
     </div>
   );
 }
@@ -814,11 +820,14 @@ export function CanvasBackground() {
       const fovRad = THREE.MathUtils.degToRad(camera.fov) * 0.5;
       const tanHalfFov = Math.tan(fovRad);
 
+      const widthScale = isMobile ? 0.5 : 1.0;
+
       const rightZ = -0.35 + Math.sin(scrollCur * Math.PI * 1.5) * 0.28;
       const rightDist = camera.position.z - rightZ;
       const rightHalfW = tanHalfFov * rightDist * camera.aspect;
+      rightGroup.scale.set(widthScale, 1, 1);
       rightGroup.position.set(
-        rightHalfW * (isMobile ? 0.9 : 0.91),
+        rightHalfW * (isMobile ? 1.08 : 0.91),
         (scrollCur - 0.5) * 1.85,
         rightZ,
       );
@@ -831,8 +840,9 @@ export function CanvasBackground() {
       const leftZ = -0.45 + Math.cos(scrollCur * Math.PI * 1.5) * 0.28;
       const leftDist = camera.position.z - leftZ;
       const leftHalfW = tanHalfFov * leftDist * camera.aspect;
+      leftGroup.scale.set(widthScale, 1, 1);
       leftGroup.position.set(
-        -leftHalfW * (isMobile ? 0.96 : 0.91),
+        -leftHalfW * (isMobile ? 1.08 : 0.91),
         (0.5 - scrollCur) * 1.75,
         leftZ,
       );
@@ -852,8 +862,8 @@ export function CanvasBackground() {
       pointerCur.y = THREE.MathUtils.damp(pointerCur.y, pointerTarget.y, 4.0, dt || 1);
       lightMix = THREE.MathUtils.damp(lightMix, lightTarget, 5.0, dt || 1);
 
-      camera.position.x = pointerCur.x * 0.14;
-      camera.position.y = pointerCur.y * 0.1;
+      camera.position.x = pointerCur.x * (isMobile ? 0.04 : 0.14);
+      camera.position.y = pointerCur.y * (isMobile ? 0.04 : 0.1);
       camera.lookAt(0, 0, 0);
 
       anchorGroups();
@@ -865,7 +875,7 @@ export function CanvasBackground() {
         mat.uniforms.uScroll.value = scrollCur;
         mat.uniforms.uScrollVel.value = scrollVelCur;
         mat.uniforms.uPointer.value.set(pointerCur.x, pointerCur.y);
-        updatePaletteUniforms(mat, palette, scrollCur, lightMix);
+        updatePaletteUniforms(mat, palette, scrollCur, lightMix, isMobile);
       }
 
       renderer.render(scene, camera);
@@ -958,6 +968,8 @@ export function CanvasBackground() {
       aria-hidden="true"
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
+      {/* Mobile center-column readability scrim so ribbons glow strictly along bezels */}
+      <div className="sxh-mobile-readability-scrim absolute inset-0 md:hidden" />
     </div>
   );
 }

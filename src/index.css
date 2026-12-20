@@ -12,18 +12,18 @@
   --border: #d7e1e8;
   --border-strong: #bccad4;
   --fg: #0b131a;
-  --fg-muted: #4c5e6d;
-  --fg-soft: #667988;
-  --accent: #0a8476;
-  --accent-strong: #076b5f;
+  --fg-muted: #384a59;
+  --fg-soft: #4e6273;
+  --accent: #087a6d;
+  --accent-strong: #066358;
   --accent-fg: #ffffff;
   --accent-tint: rgba(10, 132, 118, 0.09);
-  --highlight: #b4690e;
+  --highlight: #a65f09;
   --highlight-tint: rgba(180, 105, 14, 0.1);
   --rim: #0284c7;
   --grid-line: rgba(11, 19, 26, 0.045);
   --spotlight-glow: rgba(10, 132, 118, 0.13);
-  --nav-bg: rgba(245, 248, 250, 0.9);
+  --nav-bg: rgba(245, 248, 250, 0.94);
   --shadow-card: 0 12px 32px -18px rgba(11, 19, 26, 0.16);
 }
 
@@ -34,9 +34,9 @@
   --surface-raised: #131c26;
   --border: #1d2835;
   --border-strong: #2c3c4f;
-  --fg: #f0f5f9;
-  --fg-muted: #93a5b6;
-  --fg-soft: #718394;
+  --fg: #f4f8fb;
+  --fg-muted: #b3c4d4;
+  --fg-soft: #8ea3b6;
   --accent: #19e6c1;
   --accent-strong: #3ef0cf;
   --accent-fg: #041512;
@@ -46,7 +46,7 @@
   --rim: #38bdf8;
   --grid-line: rgba(240, 245, 249, 0.038);
   --spotlight-glow: rgba(25, 230, 193, 0.14);
-  --nav-bg: rgba(7, 11, 16, 0.88);
+  --nav-bg: rgba(7, 11, 16, 0.92);
   --shadow-card: 0 18px 44px -22px rgba(0, 0, 0, 0.72);
 }
 
@@ -95,6 +95,31 @@
   background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 56px 56px;
+}
+
+/* Mobile center-column readability scrim over outer silk ribbons */
+.sxh-mobile-readability-scrim {
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(245, 248, 250, 0.76) 11%,
+    rgba(245, 248, 250, 0.94) 22%,
+    rgba(245, 248, 250, 0.94) 78%,
+    rgba(245, 248, 250, 0.76) 89%,
+    transparent 100%
+  );
+}
+
+.dark .sxh-mobile-readability-scrim {
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(7, 11, 16, 0.78) 11%,
+    rgba(7, 11, 16, 0.94) 22%,
+    rgba(7, 11, 16, 0.94) 78%,
+    rgba(7, 11, 16, 0.78) 89%,
+    transparent 100%
+  );
 }
 
 /* Clean compositor-only route transitions */
