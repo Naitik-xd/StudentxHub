@@ -97,37 +97,14 @@
   background-size: 56px 56px;
 }
 
-/* Light translucent mobile center veil — outer edges stay 100% open so ribbons shine */
-.sxh-mobile-readability-scrim {
-  background: linear-gradient(
-    to right,
-    transparent 0%,
-    transparent 7%,
-    rgba(245, 248, 250, 0.52) 22%,
-    rgba(245, 248, 250, 0.62) 50%,
-    rgba(245, 248, 250, 0.52) 78%,
-    transparent 93%,
-    transparent 100%
-  );
-}
-
-.dark .sxh-mobile-readability-scrim {
-  background: linear-gradient(
-    to right,
-    transparent 0%,
-    transparent 7%,
-    rgba(7, 11, 16, 0.52) 22%,
-    rgba(7, 11, 16, 0.62) 50%,
-    rgba(7, 11, 16, 0.52) 78%,
-    transparent 93%,
-    transparent 100%
-  );
-}
-
-/* Crisp halo separation for unboxed text over vivid moving gradients on mobile */
+/* On mobile, text blocks sit on crisp solid surfaces so moving ribbons stay vivid around them with zero color clash */
 @media (max-width: 767px) {
-  .sxh-text-guard {
-    text-shadow: 0 1px 10px var(--bg), 0 0 22px var(--bg), 0 0 3px var(--bg);
+  .sxh-mobile-panel {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    box-shadow: var(--shadow-card);
   }
 }
 

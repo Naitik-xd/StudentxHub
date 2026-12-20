@@ -333,7 +333,7 @@ function updatePaletteUniforms(
     palette.lightOpacity,
     lightMix,
   );
-  const mobileScale = isMobile ? THREE.MathUtils.lerp(0.86, 0.82, lightMix) : 1.0;
+  const mobileScale = isMobile ? 0.92 : 1.0;
 
   material.uniforms.uOpacity.value = baseOpacity * mobileScale;
   material.uniforms.uLightMix.value = lightMix;
@@ -497,7 +497,6 @@ function Canvas2DFallback() {
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
       <canvas ref={canvasRef} className="block h-full w-full" />
-      <div className="sxh-mobile-readability-scrim absolute inset-0 md:hidden" />
     </div>
   );
 }
@@ -820,14 +819,14 @@ export function CanvasBackground() {
       const fovRad = THREE.MathUtils.degToRad(camera.fov) * 0.5;
       const tanHalfFov = Math.tan(fovRad);
 
-      const widthScale = isMobile ? 0.72 : 1.0;
+      const widthScale = isMobile ? 0.8 : 1.0;
 
       const rightZ = -0.35 + Math.sin(scrollCur * Math.PI * 1.5) * 0.28;
       const rightDist = camera.position.z - rightZ;
       const rightHalfW = tanHalfFov * rightDist * camera.aspect;
       rightGroup.scale.set(widthScale, 1, 1);
       rightGroup.position.set(
-        rightHalfW * (isMobile ? 0.94 : 0.91),
+        rightHalfW * (isMobile ? 0.91 : 0.91),
         (scrollCur - 0.5) * 1.85,
         rightZ,
       );
@@ -842,7 +841,7 @@ export function CanvasBackground() {
       const leftHalfW = tanHalfFov * leftDist * camera.aspect;
       leftGroup.scale.set(widthScale, 1, 1);
       leftGroup.position.set(
-        -leftHalfW * (isMobile ? 0.94 : 0.91),
+        -leftHalfW * (isMobile ? 0.91 : 0.91),
         (0.5 - scrollCur) * 1.75,
         leftZ,
       );
@@ -968,8 +967,6 @@ export function CanvasBackground() {
       aria-hidden="true"
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
-      {/* Mobile center-column readability scrim so ribbons glow strictly along bezels */}
-      <div className="sxh-mobile-readability-scrim absolute inset-0 md:hidden" />
     </div>
   );
 }

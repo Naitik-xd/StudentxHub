@@ -95,7 +95,7 @@ export function ChannelsView({
   return (
     <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <div className="sxh-text-guard max-w-2xl">
+        <div className="sxh-mobile-panel max-w-2xl">
           <p className="font-mono text-xs text-[var(--accent)]">
             Interactive Discord preview · 4 categories · 10 channels
           </p>
