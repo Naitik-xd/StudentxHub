@@ -82,8 +82,8 @@ npm run lint
 3. Netlify reads `netlify.toml` automatically:
    - **Build command:** `npm run build`
    - **Publish directory:** `dist`
-4. After deploying, if you use a custom domain other than `https://studentxh.netlify.app`:
-   - Find & replace `https://studentxh.netlify.app` in `index.html`, `public/robots.txt`, and `public/sitemap.xml` with your final live domain.
+4. After deploying, if you use a custom domain other than `https://studentxhub.netlify.app`:
+   - Find & replace `https://studentxhub.netlify.app` in `index.html`, `public/robots.txt`, and `public/sitemap.xml` with your final live domain.
 5. Submit your sitemap inside **Google Search Console** (`https://search.google.com/search-console`):
    - Add your property, optionally paste the verification `<meta name="google-site-verification" ...>` tag into `index.html`, and submit `/sitemap.xml`.
    - Test rich results via Google's [Rich Results Test](https://search.google.com/test/rich-results) to confirm `Organization` and `FAQPage` schemas validate cleanly.

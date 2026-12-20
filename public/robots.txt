@@ -13,4 +13,4 @@ Allow: /
 User-agent: Twitterbot
 Allow: /
 
-Sitemap: https://studentxh.netlify.app/sitemap.xml
+Sitemap: https://studentxhub.netlify.app/sitemap.xml

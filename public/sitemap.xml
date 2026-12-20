@@ -4,17 +4,17 @@
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 >
   <url>
-    <loc>https://studentxh.netlify.app/</loc>
+    <loc>https://studentxhub.netlify.app/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://studentxh.netlify.app/og-banner.jpg</image:loc>
+      <image:loc>https://studentxhub.netlify.app/og-banner.jpg</image:loc>
       <image:title>Student X Hub — Grow Together. Never Hunt Alone.</image:title>
       <image:caption>Free Discord community for Class 8–12 and college students in India sharing daily quizzes, hackathons, and swag drops.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://studentxh.netlify.app/logo.jpg</image:loc>
+      <image:loc>https://studentxhub.netlify.app/logo.jpg</image:loc>
       <image:title>Student X Hub Logo</image:title>
     </image:image>
   </url>
