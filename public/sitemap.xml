@@ -9,12 +9,12 @@
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://studentxhub.netlify.app/og-banner.jpg</image:loc>
-      <image:title>Student X Hub — Grow Together. Never Hunt Alone.</image:title>
-      <image:caption>Free Discord community for Class 8–12 and college students in India sharing daily quizzes, hackathons, and swag drops.</image:caption>
+      <image:loc>https://studentxhub.netlify.app/og-banner-v2.jpg</image:loc>
+      <image:title>Student X Hub — Daily Quizzes, Hackathons &amp; Competitions</image:title>
+      <image:caption>A centralized platform for Class 8–12 and college students in India to discover verified hackathons, Unstop quizzes, and student learning opportunities.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://studentxhub.netlify.app/logo.jpg</image:loc>
+      <image:loc>https://studentxhub.netlify.app/logo-512.png</image:loc>
       <image:title>Student X Hub Logo</image:title>
     </image:image>
     <image:image>

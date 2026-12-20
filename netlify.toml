@@ -21,7 +21,27 @@
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
+  for = "/og-banner-v2.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
   for = "/og-banner.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/favicon.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/favicon-*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/logo-512.png"
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
