@@ -1,4 +1,16 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://studentxhub.netlify.app/sitemap.xml
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Discordbot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+Sitemap: https://studentxh.netlify.app/sitemap.xml

@@ -1,0 +1,23 @@
+{
+  "name": "Student X Hub",
+  "short_name": "Student X Hub",
+  "description": "Free Discord community for Indian students in Class 8–12 and college. Daily Unstop quizzes, hackathons, student perks, and AI/dev opportunities with zero spam.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070B10",
+  "theme_color": "#070B10",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/logo.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
