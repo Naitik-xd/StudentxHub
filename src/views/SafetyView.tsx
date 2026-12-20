@@ -18,7 +18,7 @@ export function SafetyView() {
 
   return (
     <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-      <div className="max-w-2xl">
+      <div className="sxh-text-guard max-w-2xl">
         <p className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--accent)]">
           <ShieldCheck className="h-3.5 w-3.5" />
           <span>Trust, moderation &amp; transparency</span>
@@ -54,7 +54,7 @@ export function SafetyView() {
       </div>
 
       {/* Accessible FAQ Accordion (mirrors FAQPage JSON-LD verbatim) */}
-      <div className="mt-16 grid grid-cols-1 gap-10 border-t border-[var(--border)] pt-14 lg:grid-cols-12">
+      <div className="sxh-text-guard mt-16 grid grid-cols-1 gap-10 border-t border-[var(--border)] pt-14 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <p className="font-mono text-xs text-[var(--fg-soft)]">
             Frequently asked questions

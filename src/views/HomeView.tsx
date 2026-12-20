@@ -87,7 +87,7 @@ export function HomeView({
       {/* Split Editorial Hero + Interactive WebGL 3D Centerpiece */}
       <section className="sxh-grid-backdrop border-b border-[var(--border)]">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:py-20">
-          <div className="lg:col-span-6">
+          <div className="sxh-text-guard lg:col-span-6">
             <p className="font-mono text-xs text-[var(--accent)]">
               Student-led Discord · Class 8–12 &amp; College · India
             </p>
@@ -206,7 +206,7 @@ export function HomeView({
 
       {/* Asymmetric Bento: 6 Core Channels Inside */}
       <section className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="sxh-text-guard flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-xl">
             <p className="font-mono text-xs text-[var(--fg-soft)]">
               Inside the server
@@ -269,7 +269,7 @@ export function HomeView({
 
       {/* Self-Assignable Roles Strip */}
       <section className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-4 border-t border-[var(--border)] pt-14 sm:flex-row sm:items-end">
+        <div className="sxh-text-guard flex flex-col justify-between gap-4 border-t border-[var(--border)] pt-14 sm:flex-row sm:items-end">
           <div className="max-w-xl">
             <p className="font-mono text-xs text-[var(--fg-soft)]">
               Carl-bot onboarding · #get-roles
@@ -288,7 +288,7 @@ export function HomeView({
           </button>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="sxh-text-guard mt-8 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
           {SERVER_ROLES.map((role) => (
             <button
               key={role.id}

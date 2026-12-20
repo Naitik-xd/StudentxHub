@@ -25,7 +25,7 @@ export function WhatWeShareView() {
   return (
     <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-        <div className="max-w-2xl">
+        <div className="sxh-text-guard max-w-2xl">
           <p className="font-mono text-xs text-[var(--accent)]">
             Evergreen opportunity tracks · Zero spam
           </p>

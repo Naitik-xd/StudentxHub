@@ -333,7 +333,7 @@ function updatePaletteUniforms(
     palette.lightOpacity,
     lightMix,
   );
-  const mobileScale = isMobile ? THREE.MathUtils.lerp(0.52, 0.44, lightMix) : 1.0;
+  const mobileScale = isMobile ? THREE.MathUtils.lerp(0.86, 0.82, lightMix) : 1.0;
 
   material.uniforms.uOpacity.value = baseOpacity * mobileScale;
   material.uniforms.uLightMix.value = lightMix;
@@ -405,10 +405,10 @@ function Canvas2DFallback() {
       const isMobile = w < 768;
       const anchorX =
         side === 'right'
-          ? w * (isMobile ? 0.99 : 0.935)
-          : w * (isMobile ? 0.01 : 0.065);
-      const spread = (isMobile ? 28 : 95) * (layer === 'back' ? 1.15 : 0.85);
-      const strands = isMobile ? 14 : 24;
+          ? w * (isMobile ? 0.94 : 0.935)
+          : w * (isMobile ? 0.06 : 0.065);
+      const spread = (isMobile ? 54 : 95) * (layer === 'back' ? 1.15 : 0.85);
+      const strands = isMobile ? 18 : 24;
       const colors = samplePalette(palette, scrollCur, lightMix);
       const grad = ctx.createLinearGradient(0, 0, 0, h);
       grad.addColorStop(0, colors[0]);
@@ -417,8 +417,8 @@ function Canvas2DFallback() {
 
       const baseOpacity =
         THREE.MathUtils.lerp(palette.darkOpacity, palette.lightOpacity, lightMix) *
-        (layer === 'back' ? 0.32 : 0.42) *
-        (isMobile ? 0.55 : 1);
+        (layer === 'back' ? 0.34 : 0.44) *
+        (isMobile ? 0.86 : 1);
 
       ctx.strokeStyle = grad;
       ctx.lineCap = 'round';
@@ -820,14 +820,14 @@ export function CanvasBackground() {
       const fovRad = THREE.MathUtils.degToRad(camera.fov) * 0.5;
       const tanHalfFov = Math.tan(fovRad);
 
-      const widthScale = isMobile ? 0.5 : 1.0;
+      const widthScale = isMobile ? 0.72 : 1.0;
 
       const rightZ = -0.35 + Math.sin(scrollCur * Math.PI * 1.5) * 0.28;
       const rightDist = camera.position.z - rightZ;
       const rightHalfW = tanHalfFov * rightDist * camera.aspect;
       rightGroup.scale.set(widthScale, 1, 1);
       rightGroup.position.set(
-        rightHalfW * (isMobile ? 1.08 : 0.91),
+        rightHalfW * (isMobile ? 0.94 : 0.91),
         (scrollCur - 0.5) * 1.85,
         rightZ,
       );
@@ -842,7 +842,7 @@ export function CanvasBackground() {
       const leftHalfW = tanHalfFov * leftDist * camera.aspect;
       leftGroup.scale.set(widthScale, 1, 1);
       leftGroup.position.set(
-        -leftHalfW * (isMobile ? 1.08 : 0.91),
+        -leftHalfW * (isMobile ? 0.94 : 0.91),
         (0.5 - scrollCur) * 1.75,
         leftZ,
       );

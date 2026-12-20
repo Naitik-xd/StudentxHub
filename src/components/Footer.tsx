@@ -15,7 +15,7 @@ interface FooterProps {
 export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer className="mt-24 border-t border-[var(--border)] bg-[var(--nav-bg)]">
-      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+      <div className="sxh-text-guard mx-auto max-w-6xl px-5 py-12 sm:px-8">
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-start">
           <div className="max-w-sm">
             <button
