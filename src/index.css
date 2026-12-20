@@ -101,16 +101,55 @@
 .sxh-mobile-panel {
   background-color: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 1rem;
-  padding: 1.5rem;
+  border-radius: 1.15rem;
+  padding: 1.35rem;
   box-shadow: var(--shadow-card);
 }
 
 @media (min-width: 640px) {
   .sxh-mobile-panel {
-    padding: 2rem;
+    padding: 1.75rem;
   }
 }
+
+/* Vibrant multi-hue brand gradient inspired by the outer silk ribbons */
+.sxh-gradient-text {
+  background-image: linear-gradient(95deg, #0891b2 0%, #2563eb 42%, #7c3aed 78%, #db2777 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .sxh-gradient-text {
+  background-image: linear-gradient(95deg, #19e6c1 0%, #38bdf8 40%, #a78bfa 76%, #fb7185 100%);
+}
+
+.sxh-cta-gradient {
+  background-image: linear-gradient(100deg, #0d9488 0%, #2563eb 55%, #7c3aed 100%);
+  color: #ffffff;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), filter 160ms ease, box-shadow 160ms ease;
+  box-shadow: 0 8px 22px -10px rgba(37, 99, 235, 0.55);
+}
+
+.sxh-cta-gradient:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px -10px rgba(124, 58, 237, 0.6);
+}
+
+.dark .sxh-cta-gradient {
+  background-image: linear-gradient(100deg, #19e6c1 0%, #38bdf8 52%, #a78bfa 100%);
+  color: #04131c;
+  box-shadow: 0 8px 24px -10px rgba(56, 189, 248, 0.5);
+}
+
+/* Subtle colorful hairline top border accent on section cards */
+.sxh-accent-bar-blue { border-top: 2px solid #3b82f6; }
+.sxh-accent-bar-emerald { border-top: 2px solid #10b981; }
+.sxh-accent-bar-violet { border-top: 2px solid #8b5cf6; }
+.sxh-accent-bar-orange { border-top: 2px solid #f97316; }
+.sxh-accent-bar-pink { border-top: 2px solid #ec4899; }
+.sxh-accent-bar-cyan { border-top: 2px solid #06b6d4; }
 
 /* Clean compositor-only route transitions */
 @keyframes sxhViewEnter {

@@ -179,7 +179,7 @@ export function App() {
             />
           </div>
 
-          <div id={SECTION_IDS.channels} className="mt-16 scroll-mt-16 sm:mt-20">
+          <div id={SECTION_IDS.channels} className="mt-8 scroll-mt-16 sm:mt-10">
             <ChannelsView
               initialChannelId={selectedChannelId}
               onSelectChannel={setSelectedChannelId}

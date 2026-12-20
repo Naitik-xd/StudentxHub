@@ -91,7 +91,7 @@ export function Navbar({
             href={DISCORD_INVITE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-4 text-xs font-semibold text-[var(--accent-fg)] transition-colors duration-150 hover:bg-[var(--accent-strong)] sm:inline-flex"
+            className="sxh-cta-gradient hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-4 text-xs font-semibold sm:inline-flex"
           >
             <span>Join Discord</span>
             <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.2} />
@@ -135,7 +135,7 @@ export function Navbar({
             href={DISCORD_INVITE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 flex h-11 w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--accent)] text-sm font-semibold text-[var(--accent-fg)]"
+            className="sxh-cta-gradient mt-3 flex h-11 w-full items-center justify-center gap-1.5 rounded-lg text-sm font-semibold"
           >
             <span>Join Free on Discord</span>
             <ArrowUpRight className="h-4 w-4" />

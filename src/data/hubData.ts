@@ -52,60 +52,74 @@ export const NAV_ITEMS: NavItem[] = [
 export interface RoleOption {
   id: string;
   label: string;
+  emoji: string;
   group: 'Stage' | 'Interest';
   description: string;
   iconKey: 'backpack' | 'book' | 'cap' | 'brain' | 'code' | 'bot';
   accentToken: string;
+  toneClass: string;
 }
 
 export const SERVER_ROLES: RoleOption[] = [
   {
     id: 'class-8-10',
     label: 'Class 8–10',
+    emoji: '🎒',
     group: 'Stage',
     description: 'School foundations, beginner-friendly quizzes, and free certificates (13+ per Discord ToS).',
     iconKey: 'backpack',
-    accentToken: '#19E6C1',
+    accentToken: '#06B6D4',
+    toneClass: 'bg-cyan-500/12 text-cyan-700 dark:text-cyan-300',
   },
   {
     id: 'class-11-12',
     label: 'Class 11–12',
+    emoji: '📚',
     group: 'Stage',
     description: 'Olympiad prep, national student challenges, and early hackathon builds.',
     iconKey: 'book',
-    accentToken: '#38BDF8',
+    accentToken: '#3B82F6',
+    toneClass: 'bg-blue-500/12 text-blue-700 dark:text-blue-300',
   },
   {
     id: 'college',
     label: 'College Students',
+    emoji: '🎓',
     group: 'Stage',
     description: 'Campus competitions, hackathon teams, developer credits, and portfolios.',
     iconKey: 'cap',
-    accentToken: '#F2A93B',
+    accentToken: '#8B5CF6',
+    toneClass: 'bg-violet-500/12 text-violet-700 dark:text-violet-300',
   },
   {
     id: 'quizzes',
     label: 'Quizzes',
+    emoji: '🧠',
     group: 'Interest',
     description: 'Alerts for free daily Unstop quizzes, competitions, and certificate drops.',
     iconKey: 'brain',
-    accentToken: '#19E6C1',
+    accentToken: '#10B981',
+    toneClass: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300',
   },
   {
     id: 'hackathons',
     label: 'Hackathons',
+    emoji: '💻',
     group: 'Interest',
     description: 'Open student hackathons, workshops, and team-up opportunities.',
     iconKey: 'code',
-    accentToken: '#38BDF8',
+    accentToken: '#EC4899',
+    toneClass: 'bg-pink-500/12 text-pink-700 dark:text-pink-300',
   },
   {
     id: 'ai-dev',
     label: 'AI & Dev',
+    emoji: '🤖',
     group: 'Interest',
     description: 'AI tooling tracks, prompt craft discussions, and project feedback.',
     iconKey: 'bot',
-    accentToken: '#F2A93B',
+    accentToken: '#F97316',
+    toneClass: 'bg-orange-500/12 text-orange-700 dark:text-orange-300',
   },
 ];
 
@@ -135,15 +149,16 @@ export interface DiscordChannel {
 
 export interface DiscordCategory {
   id: string;
+  emoji: string;
   title: string;
   subtitle: string;
 }
 
 export const DISCORD_CATEGORIES: DiscordCategory[] = [
-  { id: 'start-here', title: 'Start Here', subtitle: 'Read-only onboarding' },
-  { id: 'opportunities', title: 'Opportunities', subtitle: 'Daily curated drops' },
-  { id: 'community', title: 'Community', subtitle: 'Help, chat & wins' },
-  { id: 'builders-corner', title: 'Builders Corner', subtitle: 'Ship & showcase' },
+  { id: 'start-here', emoji: '📌', title: 'Start Here', subtitle: 'Read-only onboarding' },
+  { id: 'opportunities', emoji: '🚀', title: 'Opportunities', subtitle: 'Daily curated drops' },
+  { id: 'community', emoji: '💬', title: 'Community', subtitle: 'Help, chat & wins' },
+  { id: 'builders-corner', emoji: '🛠️', title: 'Builders Corner', subtitle: 'Ship & showcase' },
 ];
 
 export const DISCORD_CHANNELS: DiscordChannel[] = [
@@ -407,6 +422,9 @@ export const DISCORD_CHANNELS: DiscordChannel[] = [
 export interface ShareCategoryCard {
   id: string;
   category: Exclude<ShareCategoryFilter, 'all'>;
+  emoji: string;
+  accentBar: string;
+  channelTone: string;
   channelRef: string;
   title: string;
   summary: string;
@@ -420,6 +438,9 @@ export const SHARE_CATEGORIES: ShareCategoryCard[] = [
   {
     id: 'daily-unstop-quizzes',
     category: 'quizzes',
+    emoji: '🎯',
+    accentBar: 'sxh-accent-bar-blue',
+    channelTone: 'text-blue-600 dark:text-blue-400',
     channelRef: '#unstop-and-quizzes',
     title: 'Daily Unstop quizzes & certificates',
     summary:
@@ -435,6 +456,9 @@ export const SHARE_CATEGORIES: ShareCategoryCard[] = [
   {
     id: 'beginner-competitions',
     category: 'quizzes',
+    emoji: '🧠',
+    accentBar: 'sxh-accent-bar-cyan',
+    channelTone: 'text-cyan-700 dark:text-cyan-400',
     channelRef: '#unstop-and-quizzes',
     title: 'Zero-prerequisite competitions',
     summary:
@@ -450,6 +474,9 @@ export const SHARE_CATEGORIES: ShareCategoryCard[] = [
   {
     id: 'curated-hackathons',
     category: 'hackathons',
+    emoji: '⚡',
+    accentBar: 'sxh-accent-bar-violet',
+    channelTone: 'text-violet-600 dark:text-violet-400',
     channelRef: '#hackathons-and-events',
     title: 'Curated hackathons & team finds',
     summary:
@@ -465,6 +492,9 @@ export const SHARE_CATEGORIES: ShareCategoryCard[] = [
   {
     id: 'student-programs',
     category: 'hackathons',
+    emoji: '🌟',
+    accentBar: 'sxh-accent-bar-pink',
+    channelTone: 'text-pink-600 dark:text-pink-400',
     channelRef: '#hackathons-and-events',
     title: 'Workshops & ambassador programs',
     summary:
@@ -476,11 +506,14 @@ export const SHARE_CATEGORIES: ShareCategoryCard[] = [
     ],
     audience: '13+ India-wide',
     cadence: 'As applications open',
-    disclosureNote: 'Partner/referral links always tagged #ad or #collab.',
+    disclosureNote: '⚠️ Partner/referral links always tagged #ad or #collab.',
   },
   {
     id: 'swag-and-perks',
     category: 'perks',
+    emoji: '🎁',
+    accentBar: 'sxh-accent-bar-orange',
+    channelTone: 'text-orange-600 dark:text-orange-400',
     channelRef: '#freebies-and-swag',
     title: 'Free swag drops & student perks',
     summary:
@@ -496,6 +529,9 @@ export const SHARE_CATEGORIES: ShareCategoryCard[] = [
   {
     id: 'learning-tracks',
     category: 'perks',
+    emoji: '📈',
+    accentBar: 'sxh-accent-bar-emerald',
+    channelTone: 'text-emerald-600 dark:text-emerald-400',
     channelRef: '#freebies-and-swag',
     title: 'Free learning tracks & badges',
     summary:

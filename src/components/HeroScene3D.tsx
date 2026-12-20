@@ -649,13 +649,15 @@ export function HeroScene3D({ theme }: HeroScene3DProps) {
   }
 
   return (
-    <div className="relative h-[360px] w-full sm:h-[430px] lg:h-[490px]">
+    <div className="relative h-[320px] w-full sm:h-[370px] lg:h-[420px]">
       <div
         ref={mountRef}
-        className="h-full w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg)]"
+        className="h-full w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg)] shadow-[var(--shadow-card)]"
       />
-      <p className="pointer-events-none mt-3 text-right font-mono text-[11px] text-[var(--fg-soft)]">
-        Move cursor to tilt · Click to spin
+      <p className="mt-2 inline-flex w-full items-center justify-end gap-1.5 font-mono text-[11px] text-[var(--fg-soft)]">
+        <span className="rounded-md bg-[var(--surface)] px-2 py-0.5 border border-[var(--border)]">
+          🖱️ Move cursor to tilt · Click to spin
+        </span>
       </p>
     </div>
   );
