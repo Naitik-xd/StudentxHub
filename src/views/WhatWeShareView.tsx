@@ -29,9 +29,9 @@ export function WhatWeShareView() {
           <p className="font-mono text-xs text-[var(--accent)]">
             Evergreen opportunity tracks · Zero spam
           </p>
-          <h1 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--fg)] sm:text-4xl font-display">
+          <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--fg)] sm:text-4xl font-display">
             What gets shared inside Student X Hub.
-          </h1>
+          </h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
             Every category below runs continuously inside Discord—no expired listings
             here. Filter by what you want to learn or win, then jump inside to see

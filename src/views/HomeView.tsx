@@ -312,39 +312,6 @@ export function HomeView({
           ))}
         </div>
       </section>
-
-      {/* Quiet Conversion Band */}
-      <section className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-7 py-10 sm:px-10 md:flex-row md:items-center">
-          <div className="max-w-xl">
-            <h2 className="text-2xl font-bold tracking-tight text-[var(--fg)] font-display">
-              Ready to stop hunting alone?
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--fg-muted)]">
-              Join Student X Hub in seconds. Pick your roles once, keep notifications
-              calm, and catch the opportunities that actually matter.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={DISCORD_INVITE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-strong)]"
-            >
-              <span>Join Discord Free</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-            <button
-              type="button"
-              onClick={() => onNavigate('safety')}
-              className="inline-flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border)] bg-transparent px-5 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
-            >
-              <span>Safety &amp; FAQ</span>
-            </button>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

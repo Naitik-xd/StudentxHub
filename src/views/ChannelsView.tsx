@@ -99,9 +99,9 @@ export function ChannelsView({
           <p className="font-mono text-xs text-[var(--accent)]">
             Interactive Discord preview · 4 categories · 10 channels
           </p>
-          <h1 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--fg)] sm:text-4xl font-display">
+          <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--fg)] sm:text-4xl font-display">
             Walk through the server before you join.
-          </h1>
+          </h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
             Click any channel below to inspect how Student X Hub separates daily
             opportunities from community chat. Sample posts are evergreen examples

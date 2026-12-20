@@ -23,9 +23,9 @@ export function SafetyView() {
           <ShieldCheck className="h-3.5 w-3.5" />
           <span>Trust, moderation &amp; transparency</span>
         </p>
-        <h1 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--fg)] sm:text-4xl font-display">
+        <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--fg)] sm:text-4xl font-display">
           Safe for younger students. Clear for everyone.
-        </h1>
+        </h2>
         <p className="mt-3 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
           Student X Hub is configured with Discord Community Mode, active AutoMod
           filtering, strict PG/SFW guidelines, and open link disclosures so students

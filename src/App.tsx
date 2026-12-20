@@ -11,13 +11,24 @@ import { ChannelsView } from './views/ChannelsView';
 import { WhatWeShareView } from './views/WhatWeShareView';
 import { SafetyView } from './views/SafetyView';
 
-function resolveViewFromPath(pathname: string): ViewId {
-  const clean = pathname.replace(/\/+$/, '') || '/';
+function resolveViewFromLocation(): ViewId {
+  const hash = window.location.hash.replace(/^#/, '').toLowerCase();
+  if (hash === 'channels') return 'channels';
+  if (hash === 'what-we-share' || hash === 'share' || hash === 'categories') return 'share';
+  if (hash === 'safety' || hash === 'faq') return 'safety';
+  const clean = window.location.pathname.replace(/\/+$/, '') || '/';
   if (clean === '/channels') return 'channels';
   if (clean === '/what-we-share' || clean === '/categories') return 'share';
   if (clean === '/safety' || clean === '/faq') return 'safety';
   return 'home';
 }
+
+const SECTION_IDS: Record<ViewId, string> = {
+  home: 'home',
+  channels: 'channels',
+  share: 'what-we-share',
+  safety: 'safety',
+};
 
 export function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -30,9 +41,7 @@ export function App() {
     return 'dark';
   });
 
-  const [activeView, setActiveView] = useState<ViewId>(() =>
-    resolveViewFromPath(window.location.pathname),
-  );
+  const [activeView, setActiveView] = useState<ViewId>(() => resolveViewFromLocation());
   const [selectedChannelId, setSelectedChannelId] = useState('unstop-and-quizzes');
   const [copiedInvite, setCopiedInvite] = useState(false);
 
@@ -55,44 +64,75 @@ export function App() {
     }
   }, [theme]);
 
-  /* Sync dynamic SEO metadata per active SPA view */
+  /* Scroll spy to highlight whichever section is currently in view */
   useEffect(() => {
-    const current = NAV_ITEMS.find((item) => item.id === activeView) || NAV_ITEMS[0];
-    document.title = current.title;
+    const ids = Object.values(SECTION_IDS);
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
 
-    const descMeta = document.querySelector('meta[name="description"]');
-    if (descMeta) descMeta.setAttribute('content', current.description);
+    if (elements.length === 0) return;
 
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', current.title);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
 
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', current.description);
+        if (visible.length > 0) {
+          const topId = visible[0].target.id;
+          const matched = (Object.entries(SECTION_IDS).find(
+            ([, val]) => val === topId,
+          )?.[0] || 'home') as ViewId;
+          setActiveView(matched);
+        }
+      },
+      {
+        rootMargin: '-28% 0px -48% 0px',
+        threshold: [0.05, 0.25, 0.5],
+      },
+    );
 
-    const canonicalUrl = `${window.location.origin}${current.path}`;
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  /* Scroll directly to a section on initial deep link / hash load */
+  useEffect(() => {
+    const initial = resolveViewFromLocation();
+    if (initial !== 'home') {
+      const target = document.getElementById(SECTION_IDS[initial]);
+      if (target) {
+        window.setTimeout(() => {
+          target.scrollIntoView({ behavior: 'auto', block: 'start' });
+        }, 60);
+      }
+    }
+  }, []);
+
+  /* Sync canonical URL & primary SEO tags */
+  useEffect(() => {
+    const homeMeta = NAV_ITEMS[0];
+    document.title = homeMeta.title;
     const canonicalLink = document.getElementById('canonical-link');
-    if (canonicalLink) canonicalLink.setAttribute('href', canonicalUrl);
-
+    if (canonicalLink) canonicalLink.setAttribute('href', `${window.location.origin}/`);
     const ogUrl = document.getElementById('og-url-meta');
-    if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
-  }, [activeView]);
-
-  /* Handle browser back / forward */
-  useEffect(() => {
-    const handlePop = () => {
-      setActiveView(resolveViewFromPath(window.location.pathname));
-    };
-    window.addEventListener('popstate', handlePop);
-    return () => window.removeEventListener('popstate', handlePop);
+    if (ogUrl) ogUrl.setAttribute('content', `${window.location.origin}/`);
   }, []);
 
   const navigate = useCallback((view: ViewId) => {
     setActiveView(view);
-    const target = NAV_ITEMS.find((item) => item.id === view);
-    if (target && window.location.pathname !== target.path) {
-      window.history.pushState({ view }, '', target.path);
+    const sectionId = SECTION_IDS[view];
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else if (view === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const nextUrl = view === 'home' ? '/' : `/#${sectionId}`;
+    if (`${window.location.pathname}${window.location.hash}` !== nextUrl) {
+      window.history.replaceState({ view }, '', nextUrl);
+    }
   }, []);
 
   const handleOpenChannel = useCallback(
@@ -124,8 +164,8 @@ export function App() {
         onToggleTheme={handleToggleTheme}
       />
 
-      <main key={activeView} className="sxh-view-enter flex-1">
-        {activeView === 'home' && (
+      <main className="flex-1">
+        <div id={SECTION_IDS.home} className="scroll-mt-16">
           <HomeView
             theme={theme}
             copiedInvite={copiedInvite}
@@ -133,15 +173,31 @@ export function App() {
             onNavigate={navigate}
             onOpenChannel={handleOpenChannel}
           />
-        )}
-        {activeView === 'channels' && (
+        </div>
+
+        <div
+          id={SECTION_IDS.channels}
+          className="mt-20 scroll-mt-16 border-t border-[var(--border)] sm:mt-24"
+        >
           <ChannelsView
             initialChannelId={selectedChannelId}
             onSelectChannel={setSelectedChannelId}
           />
-        )}
-        {activeView === 'share' && <WhatWeShareView />}
-        {activeView === 'safety' && <SafetyView />}
+        </div>
+
+        <div
+          id={SECTION_IDS.share}
+          className="scroll-mt-16 border-t border-[var(--border)]"
+        >
+          <WhatWeShareView />
+        </div>
+
+        <div
+          id={SECTION_IDS.safety}
+          className="scroll-mt-16 border-t border-[var(--border)]"
+        >
+          <SafetyView />
+        </div>
       </main>
 
       <Footer onNavigate={navigate} />
