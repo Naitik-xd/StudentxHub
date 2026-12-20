@@ -97,14 +97,18 @@
   background-size: 56px 56px;
 }
 
-/* On mobile, text blocks sit on crisp solid surfaces so moving ribbons stay vivid around them with zero color clash */
-@media (max-width: 767px) {
+/* Solid reading surface panels so outer silk ribbons stay vivid around content with zero text overlap on every viewport */
+.sxh-mobile-panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 640px) {
   .sxh-mobile-panel {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 1rem;
-    padding: 1.25rem;
-    box-shadow: var(--shadow-card);
+    padding: 2rem;
   }
 }
 

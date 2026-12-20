@@ -54,7 +54,7 @@ export function SafetyView() {
       </div>
 
       {/* Accessible FAQ Accordion (mirrors FAQPage JSON-LD verbatim) */}
-      <div className="sxh-mobile-panel mt-16 grid grid-cols-1 gap-10 md:border-t md:border-[var(--border)] md:pt-14 lg:grid-cols-12">
+      <div className="sxh-mobile-panel mt-16 grid grid-cols-1 gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <p className="font-mono text-xs text-[var(--fg-soft)]">
             Frequently asked questions

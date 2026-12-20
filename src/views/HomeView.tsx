@@ -85,7 +85,7 @@ export function HomeView({
   return (
     <div className="space-y-24 sm:space-y-28">
       {/* Split Editorial Hero + Interactive WebGL 3D Centerpiece */}
-      <section className="sxh-grid-backdrop border-b border-[var(--border)]">
+      <section className="sxh-grid-backdrop">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:py-20">
           <div className="sxh-mobile-panel lg:col-span-6">
             <p className="font-mono text-xs text-[var(--accent)]">
@@ -269,47 +269,49 @@ export function HomeView({
 
       {/* Self-Assignable Roles Strip */}
       <section className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="sxh-mobile-panel flex flex-col justify-between gap-4 md:border-t md:border-[var(--border)] md:pt-14 sm:flex-row sm:items-end">
-          <div className="max-w-xl">
-            <p className="font-mono text-xs text-[var(--fg-soft)]">
-              Carl-bot onboarding · #get-roles
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--fg)] sm:text-3xl font-display">
-              Tailored for your stage and interests.
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={() => onOpenChannel('get-roles')}
-            className="inline-flex items-center gap-1.5 self-start text-sm font-medium text-[var(--accent)] transition-opacity hover:opacity-80 sm:self-auto"
-          >
-            <span>Try role picker preview</span>
-            <ArrowRight className="h-4 w-4" />
-          </button>
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-6 lg:grid-cols-3">
-          {SERVER_ROLES.map((role) => (
+        <div className="sxh-mobile-panel">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-xl">
+              <p className="font-mono text-xs text-[var(--fg-soft)]">
+                Carl-bot onboarding · #get-roles
+              </p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--fg)] sm:text-3xl font-display">
+                Tailored for your stage and interests.
+              </h2>
+            </div>
             <button
-              key={role.id}
               type="button"
               onClick={() => onOpenChannel('get-roles')}
-              className="group flex flex-col items-start rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-left transition-colors hover:border-[var(--accent)] md:rounded-none md:border-0 md:border-b md:bg-transparent md:px-0 md:pt-0 md:pb-5"
+              className="inline-flex shrink-0 items-center gap-1.5 self-start text-sm font-semibold text-[var(--accent)] transition-opacity hover:opacity-80 sm:self-auto"
             >
-              <div className="flex w-full items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--fg)]">
-                  <span className="text-[var(--accent)]">{renderRoleIcon(role.iconKey)}</span>
-                  <span>{role.label}</span>
-                </span>
-                <span className="font-mono text-[11px] text-[var(--fg-soft)]">
-                  {role.group}
-                </span>
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--fg-muted)]">
-                {role.description}
-              </p>
+              <span>Try role picker preview</span>
+              <ArrowRight className="h-4 w-4" />
             </button>
-          ))}
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-6 border-t border-[var(--border)] pt-7 sm:grid-cols-2 lg:grid-cols-3">
+            {SERVER_ROLES.map((role) => (
+              <button
+                key={role.id}
+                type="button"
+                onClick={() => onOpenChannel('get-roles')}
+                className="group flex flex-col items-start border-b border-[var(--border)] pb-5 text-left transition-colors hover:border-[var(--accent)]"
+              >
+                <div className="flex w-full items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--fg)]">
+                    <span className="text-[var(--accent)]">{renderRoleIcon(role.iconKey)}</span>
+                    <span>{role.label}</span>
+                  </span>
+                  <span className="font-mono text-[11px] text-[var(--fg-soft)]">
+                    {role.group}
+                  </span>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--fg-muted)]">
+                  {role.description}
+                </p>
+              </button>
+            ))}
+          </div>
         </div>
       </section>
     </div>

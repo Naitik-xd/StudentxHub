@@ -89,8 +89,8 @@ export function App() {
         }
       },
       {
-        rootMargin: '-28% 0px -48% 0px',
-        threshold: [0.05, 0.25, 0.5],
+        rootMargin: '-18% 0px -65% 0px',
+        threshold: [0, 0.1, 0.3],
       },
     );
 
@@ -169,40 +169,31 @@ export function App() {
         />
 
         <main className="flex-1">
-        <div id={SECTION_IDS.home} className="scroll-mt-16">
-          <HomeView
-            theme={theme}
-            copiedInvite={copiedInvite}
-            onCopyInvite={handleCopyInvite}
-            onNavigate={navigate}
-            onOpenChannel={handleOpenChannel}
-          />
-        </div>
+          <div id={SECTION_IDS.home} className="scroll-mt-16">
+            <HomeView
+              theme={theme}
+              copiedInvite={copiedInvite}
+              onCopyInvite={handleCopyInvite}
+              onNavigate={navigate}
+              onOpenChannel={handleOpenChannel}
+            />
+          </div>
 
-        <div
-          id={SECTION_IDS.channels}
-          className="mt-20 scroll-mt-16 border-t border-[var(--border)] sm:mt-24"
-        >
-          <ChannelsView
-            initialChannelId={selectedChannelId}
-            onSelectChannel={setSelectedChannelId}
-          />
-        </div>
+          <div id={SECTION_IDS.channels} className="mt-16 scroll-mt-16 sm:mt-20">
+            <ChannelsView
+              initialChannelId={selectedChannelId}
+              onSelectChannel={setSelectedChannelId}
+            />
+          </div>
 
-        <div
-          id={SECTION_IDS.share}
-          className="scroll-mt-16 border-t border-[var(--border)]"
-        >
-          <WhatWeShareView />
-        </div>
+          <div id={SECTION_IDS.share} className="scroll-mt-16">
+            <WhatWeShareView />
+          </div>
 
-        <div
-          id={SECTION_IDS.safety}
-          className="scroll-mt-16 border-t border-[var(--border)]"
-        >
-          <SafetyView />
-        </div>
-      </main>
+          <div id={SECTION_IDS.safety} className="scroll-mt-16">
+            <SafetyView />
+          </div>
+        </main>
 
         <Footer onNavigate={navigate} />
       </div>

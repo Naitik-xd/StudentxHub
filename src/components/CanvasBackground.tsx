@@ -405,10 +405,10 @@ function Canvas2DFallback() {
       const isMobile = w < 768;
       const anchorX =
         side === 'right'
-          ? w * (isMobile ? 0.94 : 0.935)
-          : w * (isMobile ? 0.06 : 0.065);
-      const spread = (isMobile ? 54 : 95) * (layer === 'back' ? 1.15 : 0.85);
-      const strands = isMobile ? 18 : 24;
+          ? w * (isMobile ? 0.96 : 0.965)
+          : w * (isMobile ? 0.04 : 0.035);
+      const spread = (isMobile ? 42 : 76) * (layer === 'back' ? 1.1 : 0.85);
+      const strands = isMobile ? 16 : 24;
       const colors = samplePalette(palette, scrollCur, lightMix);
       const grad = ctx.createLinearGradient(0, 0, 0, h);
       grad.addColorStop(0, colors[0]);
@@ -630,7 +630,7 @@ export function CanvasBackground() {
 
     const lenSegs = isMobile ? 128 : 176;
     const widSegs = isMobile ? 14 : 20;
-    const sw = isMobile ? 0.68 : 0.92;
+    const sw = isMobile ? 0.56 : 0.72;
 
     /* Right margin group (2 layered silk ribbons) */
     const rightGroup = new THREE.Group();
@@ -819,14 +819,14 @@ export function CanvasBackground() {
       const fovRad = THREE.MathUtils.degToRad(camera.fov) * 0.5;
       const tanHalfFov = Math.tan(fovRad);
 
-      const widthScale = isMobile ? 0.8 : 1.0;
+      const widthScale = isMobile ? 0.72 : 0.88;
 
       const rightZ = -0.35 + Math.sin(scrollCur * Math.PI * 1.5) * 0.28;
       const rightDist = camera.position.z - rightZ;
       const rightHalfW = tanHalfFov * rightDist * camera.aspect;
       rightGroup.scale.set(widthScale, 1, 1);
       rightGroup.position.set(
-        rightHalfW * (isMobile ? 0.91 : 0.91),
+        rightHalfW * (isMobile ? 0.95 : 0.97),
         (scrollCur - 0.5) * 1.85,
         rightZ,
       );
@@ -841,7 +841,7 @@ export function CanvasBackground() {
       const leftHalfW = tanHalfFov * leftDist * camera.aspect;
       leftGroup.scale.set(widthScale, 1, 1);
       leftGroup.position.set(
-        -leftHalfW * (isMobile ? 0.91 : 0.91),
+        -leftHalfW * (isMobile ? 0.95 : 0.97),
         (0.5 - scrollCur) * 1.75,
         leftZ,
       );
