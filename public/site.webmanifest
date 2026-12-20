@@ -1,7 +1,7 @@
 {
   "name": "Student X Hub",
   "short_name": "Student X Hub",
-  "description": "Free Discord community for Indian students in Class 8–12 and college. Daily Unstop quizzes, hackathons, student perks, and AI/dev opportunities with zero spam.",
+  "description": "Free Indian student community and school students opportunity finder on Discord for Class 8–12 and college. Daily Unstop quizzes, hackathons, olympiads, certificates, and swag drops.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#070B10",

@@ -19,9 +19,9 @@ export const NAV_ITEMS: NavItem[] = [
     id: 'home',
     label: 'Home',
     path: '/',
-    title: 'Student X Hub — Free Discord Community for Indian Students',
+    title: 'Student X Hub — Indian Student Community & Opportunity Hub',
     description:
-      'Join Student X Hub on Discord. Daily free Unstop quizzes, hackathons, student perks, and AI/dev opportunities for Class 8–12 and college students in India. Zero spam.',
+      'Free Indian student community & school students opportunity finder on Discord. Daily Unstop quizzes, hackathons, olympiads, free certificates & swag for Class 8–12 and college.',
   },
   {
     id: 'channels',
@@ -619,6 +619,13 @@ export const SAFETY_FAQS: FaqItem[] = [
       'Students from Class 8–12 (ages 13+ per Discord Terms of Service) and college students across India.',
   },
   {
+    id: 'school-opportunity-finder',
+    question:
+      'Is it good for school students looking for free opportunities in India?',
+    answer:
+      'Yes. Student X Hub works as a daily school students opportunity finder across India—highlighting beginner-friendly Unstop quizzes, olympiads, zero-prerequisite competitions, and free certificates tailored for Class 8–10 and Class 11–12 students.',
+  },
+  {
     id: 'safety',
     question: 'Is it safe for younger students?',
     answer:
@@ -629,5 +636,11 @@ export const SAFETY_FAQS: FaqItem[] = [
     question: 'Are the opportunities genuine and transparent?',
     answer:
       'Yes. Every opportunity links directly to the official platform (such as Unstop). Any referral or partner drops (like CampusCrew) are transparently disclosed with #ad or #collab.',
+  },
+  {
+    id: 'founder',
+    question: 'Who runs Student X Hub?',
+    answer:
+      'Student X Hub is founded and maintained by Naitik Agarwal (na1t1k.vercel.app), an independent Indian student developer building a calm, zero-spam alternative to noisy group chats.',
   },
 ];

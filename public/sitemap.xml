@@ -17,5 +17,10 @@
       <image:loc>https://studentxhub.netlify.app/logo.jpg</image:loc>
       <image:title>Student X Hub Logo</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://studentxhub.netlify.app/founder-naitik.png</image:loc>
+      <image:title>Naitik Agarwal — Founder of Student X Hub</image:title>
+      <image:caption>Naitik Agarwal, student developer and founder of the Student X Hub Indian student community.</image:caption>
+    </image:image>
   </url>
 </urlset>

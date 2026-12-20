@@ -81,7 +81,7 @@ export function HomeView({
           <div className="sxh-mobile-panel sxh-accent-bar-cyan lg:col-span-6">
             <p className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-blue-600 dark:text-cyan-300">
               <span>👋</span>
-              <span>Student-led Discord · Class 8–12 &amp; College · India</span>
+              <span>Indian Student Community · Class 8–12 &amp; College</span>
             </p>
 
             <h1 className="mt-3 text-[clamp(2.05rem,3.65vw,3.15rem)] leading-[1.06] font-bold tracking-tight text-[var(--fg)] font-display">
@@ -92,9 +92,10 @@ export function HomeView({
             </h1>
 
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--fg-muted)] sm:text-[15.5px]">
-              Built by a student who got tired of missing free quizzes, hackathons,
-              and swag drops. Everything worth doing lands in one clean, zero-spam
-              Discord hub so nobody hunts alone. 🚀
+              Your free school &amp; college students opportunity finder in India—built
+              by a student tired of missing Unstop quizzes, hackathons, olympiads,
+              free certificates, and swag drops. Everything lands in one zero-spam
+              Discord hub. 🚀
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
