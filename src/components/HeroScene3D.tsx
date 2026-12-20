@@ -87,27 +87,33 @@ export function HeroScene3D({ theme }: HeroScene3DProps) {
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* Probe WebGL2 availability and detect software rasterizers strictly for cost scaling */
-    let isSoftwareGl = false;
-    let hasWebGl = false;
+    /* Single upfront WebGL context acquisition — no throwaway probe canvas or loseContext() */
+    const canvas = document.createElement('canvas');
+    let gl: WebGL2RenderingContext | WebGLRenderingContext | null = null;
     try {
-      const probeCanvas = document.createElement('canvas');
-      const gl = probeCanvas.getContext('webgl2') || probeCanvas.getContext('webgl');
-      if (gl) {
-        hasWebGl = true;
-        const ext = gl.getExtension('WEBGL_debug_renderer_info');
-        const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
-        const gpu = String(gl.getParameter(param));
-        isSoftwareGl = /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
-        gl.getExtension('WEBGL_lose_context')?.loseContext();
-      }
+      gl = (canvas.getContext('webgl2', { antialias: true, powerPreference: 'high-performance' }) ||
+        canvas.getContext('webgl', { antialias: true, powerPreference: 'high-performance' })) as
+        | WebGL2RenderingContext
+        | WebGLRenderingContext
+        | null;
     } catch {
-      hasWebGl = false;
-    }
-
-    if (!hasWebGl) {
       setFallbackMode(true);
       return;
+    }
+
+    if (!gl) {
+      setFallbackMode(true);
+      return;
+    }
+
+    let isSoftwareGl = false;
+    try {
+      const ext = gl.getExtension('WEBGL_debug_renderer_info');
+      const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
+      const gpu = String(gl.getParameter(param));
+      isSoftwareGl = /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+    } catch {
+      isSoftwareGl = false;
     }
 
     const initialPalette = THEME_PALETTES[themeRef.current];
@@ -115,6 +121,8 @@ export function HeroScene3D({ theme }: HeroScene3DProps) {
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
+        canvas,
+        context: gl,
         antialias: !isSoftwareGl,
         powerPreference: 'high-performance',
         alpha: false,

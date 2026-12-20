@@ -6,6 +6,7 @@ import {
 } from './data/hubData';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { CanvasBackground } from './components/CanvasBackground';
 import { HomeView } from './views/HomeView';
 import { ChannelsView } from './views/ChannelsView';
 import { WhatWeShareView } from './views/WhatWeShareView';
@@ -156,15 +157,18 @@ export function App() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--fg)]">
-      <Navbar
-        activeView={activeView}
-        theme={theme}
-        onNavigate={navigate}
-        onToggleTheme={handleToggleTheme}
-      />
+    <div className="relative min-h-screen text-[var(--fg)]">
+      <CanvasBackground />
 
-      <main className="flex-1">
+      <div className="relative z-10 flex min-h-screen flex-col">
+        <Navbar
+          activeView={activeView}
+          theme={theme}
+          onNavigate={navigate}
+          onToggleTheme={handleToggleTheme}
+        />
+
+        <main className="flex-1">
         <div id={SECTION_IDS.home} className="scroll-mt-16">
           <HomeView
             theme={theme}
@@ -200,7 +204,8 @@ export function App() {
         </div>
       </main>
 
-      <Footer onNavigate={navigate} />
+        <Footer onNavigate={navigate} />
+      </div>
     </div>
   );
 }
