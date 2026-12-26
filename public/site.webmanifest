@@ -4,8 +4,8 @@
   "description": "Free Indian student community and school students opportunity finder on Discord for Class 8–12 and college. Daily Unstop quizzes, hackathons, olympiads, certificates, and swag drops.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#070B10",
-  "theme_color": "#070B10",
+  "background_color": "#F4F5F8",
+  "theme_color": "#F4F5F8",
   "lang": "en-IN",
   "icons": [
     {

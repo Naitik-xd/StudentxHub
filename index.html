@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-IN" class="dark">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,7 +28,7 @@
       name="googlebot"
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
-    <meta name="theme-color" content="#070B10" id="theme-color-meta" />
+    <meta name="theme-color" content="#F4F5F8" id="theme-color-meta" />
     <meta name="application-name" content="Student X Hub" />
     <meta name="apple-mobile-web-app-title" content="Student X Hub" />
 
@@ -90,31 +90,13 @@
       content="Student X Hub social preview banner showing students collaborating on campus for quizzes, hackathons, and competitions."
     />
 
-    <!-- Typography: Bricolage Grotesque (Display) + DM Sans (Body) + JetBrains Mono (Structured Data) -->
+    <!-- Typography: Outfit (Modern Geometric Display) + Plus Jakarta Sans (Body/UI) + JetBrains Mono (Indices) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-
-    <!-- Pre-paint theme initialization to prevent flash of wrong theme -->
-    <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem('sxh-theme');
-          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
-          var root = document.documentElement;
-          if (theme === 'dark') {
-            root.classList.add('dark');
-          } else {
-            root.classList.remove('dark');
-          }
-          var meta = document.getElementById('theme-color-meta');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#070B10' : '#F5F8FA');
-        } catch (e) {}
-      })();
-    </script>
 
     <!-- Connected Evergreen Structured Data Graph (WebSite, WebPage, Organization, Person/Founder, BreadcrumbList, ItemList, FAQPage) -->
     <script type="application/ld+json">

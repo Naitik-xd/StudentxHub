@@ -1,0 +1,82 @@
+import { useState } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
+import type { ChapterId } from './StudioNavbar';
+
+interface ChapterRailProps {
+  activeChapter: ChapterId;
+  progress: number;
+  onJump: (chapter: ChapterId) => void;
+}
+
+const CHAPTERS: { id: ChapterId; num: string; label: string }[] = [
+  { id: 'arrival', num: '01', label: 'Start' },
+  { id: 'signal', num: '02', label: 'Signal' },
+  { id: 'gallery', num: '03', label: 'Drops' },
+  { id: 'channels', num: '04', label: 'Deck' },
+  { id: 'founder', num: '05', label: 'Trust' },
+];
+
+export function ChapterRail({
+  activeChapter,
+  progress,
+  onJump,
+}: ChapterRailProps) {
+  const [collapsed, setCollapsed] = useState(false);
+
+  return (
+    <div className="pointer-events-none fixed inset-x-0 bottom-5 z-30 flex flex-col items-center px-4">
+      <div className="pointer-events-auto flex flex-col items-center">
+        <button
+          type="button"
+          onClick={() => setCollapsed((c) => !c)}
+          aria-expanded={!collapsed}
+          aria-label={collapsed ? 'Show chapter rail' : 'Hide chapter rail'}
+          className="mb-1.5 inline-flex items-center gap-1 rounded-full border border-[rgba(10,13,20,0.1)] bg-[rgba(255,255,255,0.88)] px-2.5 py-0.5 text-[11px] font-medium text-[#464E62] transition-colors hover:text-[#0A0D14]"
+        >
+          <span>{collapsed ? 'Chapters' : 'Hide'}</span>
+          {collapsed ? (
+            <ChevronUp className="h-3 w-3" />
+          ) : (
+            <ChevronDown className="h-3 w-3" />
+          )}
+        </button>
+
+        {!collapsed && (
+          <nav
+            aria-label="Scene chapters"
+            className="flex flex-col items-stretch overflow-hidden rounded-full border border-[rgba(10,13,20,0.1)] bg-[rgba(255,255,255,0.92)] shadow-[0_14px_40px_-16px_rgba(10,13,20,0.22)]"
+          >
+            <div className="flex items-center gap-1 px-2 py-1.5 sm:gap-2 sm:px-3">
+              {CHAPTERS.map((ch) => {
+                const isActive = ch.id === activeChapter;
+                return (
+                  <button
+                    key={ch.id}
+                    type="button"
+                    onClick={() => onJump(ch.id)}
+                    className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium transition-colors sm:px-3 ${
+                      isActive
+                        ? 'bg-[#0A0D14] text-white'
+                        : 'text-[#464E62] hover:bg-[rgba(10,13,20,0.05)] hover:text-[#0A0D14]'
+                    }`}
+                  >
+                    <span className="font-mono-index text-[10px] opacity-75">
+                      {ch.num}
+                    </span>
+                    <span className="hidden sm:inline">{ch.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="h-[2px] w-full bg-[rgba(10,13,20,0.06)]">
+              <div
+                className="h-full origin-left bg-[#1D4ED8] transition-transform duration-150"
+                style={{ transform: `scaleX(${Math.max(0.02, progress)})` }}
+              />
+            </div>
+          </nav>
+        )}
+      </div>
+    </div>
+  );
+}
