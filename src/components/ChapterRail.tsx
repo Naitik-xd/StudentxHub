@@ -21,11 +21,11 @@ export function ChapterRail({
   progressBarRef,
   onJump,
 }: ChapterRailProps) {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 bottom-3 z-30 flex flex-col items-center px-3 sm:bottom-5 sm:px-4"
+      className="pointer-events-none fixed inset-x-0 bottom-3 z-30 flex flex-col items-center px-3 sm:bottom-4 sm:px-4"
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
       <div className="pointer-events-auto flex flex-col items-center">
@@ -34,7 +34,7 @@ export function ChapterRail({
           onClick={() => setCollapsed((c) => !c)}
           aria-expanded={!collapsed}
           aria-label={collapsed ? 'Show chapter rail' : 'Hide chapter rail'}
-          className="mb-1.5 inline-flex items-center gap-1 rounded-full border border-[rgba(10,13,20,0.12)] bg-[#FFFFFF] px-2.5 py-0.5 text-[11px] font-medium text-[#464E62] transition-colors hover:text-[#0A0D14] lg:px-3.5 lg:py-1 lg:text-xs"
+          className="inline-flex items-center gap-1 rounded-full border border-[rgba(10,13,20,0.12)] bg-[#FFFFFF] px-3 py-1 text-[11px] font-medium text-[#464E62] shadow-[0_6px_18px_-8px_rgba(10,13,20,0.18)] transition-colors hover:text-[#0A0D14] lg:px-3.5 lg:py-1 lg:text-xs"
         >
           <span>{collapsed ? 'Chapters' : 'Hide'}</span>
           {collapsed ? (
@@ -47,7 +47,7 @@ export function ChapterRail({
         {!collapsed && (
           <nav
             aria-label="Scene chapters"
-            className="flex flex-col items-stretch overflow-hidden rounded-full border border-[rgba(10,13,20,0.12)] bg-[#FFFFFF] shadow-[0_10px_28px_-12px_rgba(10,13,20,0.18)]"
+            className="mt-1.5 flex flex-col items-stretch overflow-hidden rounded-full border border-[rgba(10,13,20,0.12)] bg-[#FFFFFF] shadow-[0_10px_28px_-12px_rgba(10,13,20,0.18)]"
           >
             <div className="flex items-center gap-1 px-2 py-1.5 sm:gap-2 sm:px-3 lg:gap-2.5 lg:px-4 lg:py-2">
               {CHAPTERS.map((ch) => {
@@ -71,15 +71,21 @@ export function ChapterRail({
                 );
               })}
             </div>
-            <div className="h-[2px] w-full bg-[rgba(10,13,20,0.06)]">
-              <div
-                ref={progressBarRef}
-                className="h-full origin-left bg-[#1D4ED8] will-change-transform"
-                style={{ transform: 'scaleX(0.02)' }}
-              />
-            </div>
           </nav>
         )}
+
+        <div
+          aria-hidden="true"
+          className={`mt-1.5 h-[2px] overflow-hidden rounded-full bg-[rgba(10,13,20,0.08)] transition-all duration-200 ${
+            collapsed ? 'w-16' : 'w-44'
+          }`}
+        >
+          <div
+            ref={progressBarRef}
+            className="h-full origin-left bg-[#1D4ED8] will-change-transform"
+            style={{ transform: 'scaleX(0.02)' }}
+          />
+        </div>
       </div>
     </div>
   );

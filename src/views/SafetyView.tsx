@@ -123,7 +123,7 @@ export function SafetyView() {
       <div className="sxh-mobile-panel sxh-accent-bar-cyan mt-8 flex flex-col gap-6 sm:flex-row sm:items-center">
         <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] sm:h-28 sm:w-28">
           <img
-            src="/assets/aistudio/white_7058f994.png"
+            src="/founder-naitik.webp"
             alt="Naitik Agarwal — Founder of Student X Hub"
             width={112}
             height={112}

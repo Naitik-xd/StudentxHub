@@ -56,6 +56,16 @@
     Cache-Control = "public, max-age=86400"
 
 [[headers]]
+  for = "/founder-naitik.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, immutable"
+
+[[headers]]
+  for = "/founder-naitik.png"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, immutable"
+
+[[headers]]
   for = "/robots.txt"
   [headers.values]
     Cache-Control = "public, max-age=3600"

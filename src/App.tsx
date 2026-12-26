@@ -296,58 +296,60 @@ export function App() {
         {/* CHAPTER 01: HERO ARRIVAL */}
         <section
           id="arrival"
-          className="relative flex min-h-[100svh] flex-col items-center justify-between px-6 pt-28 pb-24 text-center sm:px-10"
+          className="relative flex min-h-[100svh] flex-col items-center justify-between px-6 pt-20 pb-16 text-center sm:px-10 lg:pt-24 lg:pb-16"
         >
-          <p className="text-xs font-medium tracking-[0.02em] text-[#464E62] sm:text-sm lg:text-[15.5px]">
-            Indian student community
-            <span className="mx-2 text-[#6A7388]" aria-hidden="true">
-              ·
-            </span>
-            Class 8–12 &amp; College
-            <span className="mx-2 text-[#6A7388]" aria-hidden="true">
-              ·
-            </span>
-            Free forever
-          </p>
+          <span aria-hidden="true" className="h-1" />
 
-          <div className="studio-veil-center mx-auto my-auto flex max-w-4xl flex-col items-center py-8 lg:max-w-5xl xl:max-w-6xl">
-            <h1 className="font-display text-[clamp(2.7rem,8.2vw,7.2rem)] leading-[0.95] font-extrabold tracking-[-0.045em] text-[#05070B]">
+          <div className="studio-veil-center mx-auto my-auto flex max-w-4xl flex-col items-center py-4 lg:max-w-5xl lg:py-5">
+            <p className="mb-4 rounded-full border border-[rgba(10,13,20,0.08)] bg-[rgba(244,245,248,0.92)] px-4 py-1.5 text-[11.5px] font-medium tracking-[0.015em] text-[#334155] sm:text-[13px] lg:mb-5 lg:text-sm">
+              Indian student community
+              <span className="mx-2 text-[#6A7388]" aria-hidden="true">
+                ·
+              </span>
+              Class 8–12 &amp; College
+              <span className="mx-2 text-[#6A7388]" aria-hidden="true">
+                ·
+              </span>
+              Free forever
+            </p>
+
+            <h1 className="font-display text-[clamp(2.45rem,6.6vw,5.25rem)] leading-[0.96] font-extrabold tracking-[-0.045em] text-[#05070B]">
               Grow{' '}
               <span className="font-modern-accent">together.</span>
               <span className="mt-1 block">Never hunt alone.</span>
             </h1>
 
-            <p className="mt-6 max-w-lg text-[15.5px] leading-relaxed font-medium text-[#1F2737] sm:text-[18px] lg:mt-8 lg:max-w-2xl lg:text-[21px]">
+            <p className="mt-4 max-w-lg text-[15px] leading-relaxed font-medium text-[#1F2737] sm:text-[17px] lg:mt-5 lg:max-w-xl lg:text-[18.5px]">
               Your free school &amp; college students opportunity finder in India —
               daily Unstop quizzes, hackathons, olympiads, and verified perks with
               zero spam.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4 lg:mt-11">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5 lg:mt-7 lg:gap-4">
               <a
                 href={DISCORD_INVITE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="studio-btn-primary inline-flex h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-semibold lg:h-14 lg:px-9 lg:text-[16px]"
+                className="studio-btn-primary inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-6 text-sm font-semibold lg:h-12 lg:px-7 lg:text-[15px]"
               >
                 <span>Join Free on Discord</span>
-                <ArrowUpRight className="h-4 w-4 lg:h-[18px] lg:w-[18px]" strokeWidth={2.2} />
+                <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
               </a>
 
               <button
                 type="button"
                 onClick={() => handleJump('signal')}
-                className="studio-btn-ghost inline-flex h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-6 text-sm font-semibold lg:h-14 lg:px-8 lg:text-[16px]"
+                className="studio-btn-ghost inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-5 text-sm font-semibold lg:h-12 lg:px-6 lg:text-[15px]"
               >
                 <span>Scroll to explore</span>
-                <ArrowRight className="h-4 w-4 lg:h-[18px] lg:w-[18px]" />
+                <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </div>
 
           <div className="hidden flex-col items-center gap-2 sm:flex">
-            <div className="relative h-9 w-[1.5px] overflow-hidden bg-[rgba(10,13,20,0.14)]">
-              <div className="studio-cue-runner absolute inset-x-0 top-0 h-5 bg-[#0A0D14]" />
+            <div className="relative h-6 w-[1.5px] overflow-hidden bg-[rgba(10,13,20,0.14)]">
+              <div className="studio-cue-runner absolute inset-x-0 top-0 h-4 bg-[#0A0D14]" />
             </div>
           </div>
         </section>
@@ -527,16 +529,18 @@ export function App() {
             <RevealBlock>
               <div className="studio-veil-center flex flex-col items-start gap-7 border-t border-[rgba(10,13,20,0.1)] pt-12 sm:flex-row sm:items-center sm:gap-10 lg:gap-12 lg:pt-14">
                 <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full border border-[rgba(10,13,20,0.12)] bg-[#E8EDF4] sm:h-32 sm:w-32 lg:h-36 lg:w-36">
-                  <img
-                    src="/assets/aistudio/white_7058f994.png"
-                    alt="Naitik Agarwal — Founder of Student X Hub"
-                    width={144}
-                    height={144}
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover object-[50%_40%]"
-                  />
+                  <picture>
+                    <source srcSet="/founder-naitik.webp" type="image/webp" />
+                    <img
+                      src="/founder-naitik.png"
+                      alt="Naitik Agarwal — Founder of Student X Hub"
+                      width={144}
+                      height={144}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-[50%_40%]"
+                    />
+                  </picture>
                 </div>
 
                 <div className="min-w-0 flex-1">
