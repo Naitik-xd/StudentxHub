@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useState, type RefObject } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import type { ChapterId } from './StudioNavbar';
 
 interface ChapterRailProps {
   activeChapter: ChapterId;
-  progress: number;
+  progressBarRef: RefObject<HTMLDivElement | null>;
   onJump: (chapter: ChapterId) => void;
 }
 
@@ -18,7 +18,7 @@ const CHAPTERS: { id: ChapterId; num: string; label: string }[] = [
 
 export function ChapterRail({
   activeChapter,
-  progress,
+  progressBarRef,
   onJump,
 }: ChapterRailProps) {
   const [collapsed, setCollapsed] = useState(false);
@@ -31,13 +31,13 @@ export function ChapterRail({
           onClick={() => setCollapsed((c) => !c)}
           aria-expanded={!collapsed}
           aria-label={collapsed ? 'Show chapter rail' : 'Hide chapter rail'}
-          className="mb-1.5 inline-flex items-center gap-1 rounded-full border border-[rgba(10,13,20,0.1)] bg-[rgba(255,255,255,0.88)] px-2.5 py-0.5 text-[11px] font-medium text-[#464E62] transition-colors hover:text-[#0A0D14]"
+          className="mb-1.5 inline-flex items-center gap-1 rounded-full border border-[rgba(10,13,20,0.1)] bg-[rgba(255,255,255,0.88)] px-2.5 py-0.5 text-[11px] font-medium text-[#464E62] transition-colors hover:text-[#0A0D14] lg:px-3.5 lg:py-1 lg:text-xs"
         >
           <span>{collapsed ? 'Chapters' : 'Hide'}</span>
           {collapsed ? (
-            <ChevronUp className="h-3 w-3" />
+            <ChevronUp className="h-3 w-3 lg:h-3.5 lg:w-3.5" />
           ) : (
-            <ChevronDown className="h-3 w-3" />
+            <ChevronDown className="h-3 w-3 lg:h-3.5 lg:w-3.5" />
           )}
         </button>
 
@@ -46,7 +46,7 @@ export function ChapterRail({
             aria-label="Scene chapters"
             className="flex flex-col items-stretch overflow-hidden rounded-full border border-[rgba(10,13,20,0.1)] bg-[rgba(255,255,255,0.92)] shadow-[0_14px_40px_-16px_rgba(10,13,20,0.22)]"
           >
-            <div className="flex items-center gap-1 px-2 py-1.5 sm:gap-2 sm:px-3">
+            <div className="flex items-center gap-1 px-2 py-1.5 sm:gap-2 sm:px-3 lg:gap-2.5 lg:px-4 lg:py-2">
               {CHAPTERS.map((ch) => {
                 const isActive = ch.id === activeChapter;
                 return (
@@ -54,13 +54,13 @@ export function ChapterRail({
                     key={ch.id}
                     type="button"
                     onClick={() => onJump(ch.id)}
-                    className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium transition-colors sm:px-3 ${
+                    className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium transition-colors sm:px-3 lg:px-4 lg:py-1.5 lg:text-[14px] ${
                       isActive
                         ? 'bg-[#0A0D14] text-white'
                         : 'text-[#464E62] hover:bg-[rgba(10,13,20,0.05)] hover:text-[#0A0D14]'
                     }`}
                   >
-                    <span className="font-mono-index text-[10px] opacity-75">
+                    <span className="font-mono-index text-[10px] opacity-75 lg:text-[11.5px]">
                       {ch.num}
                     </span>
                     <span className="hidden sm:inline">{ch.label}</span>
@@ -70,8 +70,9 @@ export function ChapterRail({
             </div>
             <div className="h-[2px] w-full bg-[rgba(10,13,20,0.06)]">
               <div
-                className="h-full origin-left bg-[#1D4ED8] transition-transform duration-150"
-                style={{ transform: `scaleX(${Math.max(0.02, progress)})` }}
+                ref={progressBarRef}
+                className="h-full origin-left bg-[#1D4ED8] will-change-transform"
+                style={{ transform: 'scaleX(0.02)' }}
               />
             </div>
           </nav>

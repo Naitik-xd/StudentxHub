@@ -33,12 +33,12 @@ export function StudioNavbar({
           : '1px solid transparent',
       }}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-6 sm:px-10">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-6 sm:px-10 lg:h-[78px] xl:max-w-[1380px]">
         {/* Zone 1: Single clean wordmark */}
         <button
           type="button"
           onClick={() => onJump('arrival')}
-          className="shrink-0 whitespace-nowrap text-[17px] font-bold tracking-[-0.03em] text-[#0A0D14] transition-opacity hover:opacity-70"
+          className="shrink-0 whitespace-nowrap font-display text-[17px] font-extrabold tracking-[-0.03em] text-[#0A0D14] transition-opacity hover:opacity-70 lg:text-[21px]"
         >
           Student X Hub
         </button>
@@ -46,7 +46,7 @@ export function StudioNavbar({
         {/* Zone 2: 4 single-line editorial nav links */}
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-8 md:flex"
+          className="hidden items-center gap-8 md:flex lg:gap-10"
         >
           {LINKS.map((item) => (
             <button
@@ -54,7 +54,7 @@ export function StudioNavbar({
               type="button"
               onClick={() => onJump(item.id)}
               data-active={activeChapter === item.id}
-              className={`studio-nav-link shrink-0 whitespace-nowrap text-[13.5px] font-medium transition-colors ${
+              className={`studio-nav-link shrink-0 whitespace-nowrap text-[13.5px] font-medium transition-colors lg:text-[15.5px] xl:text-[16px] ${
                 activeChapter === item.id
                   ? 'text-[#0A0D14]'
                   : 'text-[#464E62] hover:text-[#0A0D14]'
@@ -70,10 +70,10 @@ export function StudioNavbar({
           href={DISCORD_INVITE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="studio-btn-primary inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[13px] font-semibold"
+          className="studio-btn-primary inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[13px] font-semibold lg:h-11 lg:px-6 lg:text-[15px]"
         >
           <span>Join Discord</span>
-          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.2} />
+          <ArrowUpRight className="h-3.5 w-3.5 lg:h-4 lg:w-4" strokeWidth={2.2} />
         </a>
       </div>
     </header>

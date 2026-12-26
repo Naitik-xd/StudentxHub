@@ -82,6 +82,15 @@ body {
   );
 }
 
+@media (min-width: 1024px) {
+  .studio-veil-center::before {
+    inset: -56px -96px;
+  }
+  .studio-veil-side::before {
+    inset: -48px -74px;
+  }
+}
+
 .font-mono-index {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-variant-numeric: tabular-nums;

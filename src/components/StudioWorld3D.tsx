@@ -101,8 +101,8 @@ function buildRoundedBarGeometry(
     bevelEnabled: true,
     bevelThickness: bevel,
     bevelSize: bevel,
-    bevelSegments: 6,
-    curveSegments: 16,
+    bevelSegments: 2,
+    curveSegments: 6,
   });
   geo.center();
   geo.computeVertexNormals();
@@ -125,7 +125,7 @@ function buildArrowChevronGeometry(): THREE.ExtrudeGeometry {
     bevelEnabled: true,
     bevelThickness: 0.06,
     bevelSize: 0.05,
-    bevelSegments: 5,
+    bevelSegments: 2,
   });
   geo.center();
   geo.computeVertexNormals();
@@ -257,75 +257,65 @@ export function StudioWorld3D({
       return m;
     };
 
-    // High-craft PBR Material Library (single-pass — zero double-render lag!)
+    // Crisp studio PBR Material Library (lean single-layer shaders for instant first frame!)
     const matChrome = trackMat(
-      new THREE.MeshPhysicalMaterial({
+      new THREE.MeshStandardMaterial({
         color: '#E6EAF2',
         metalness: 0.94,
         roughness: 0.14,
-        clearcoat: 0.85,
-        clearcoatRoughness: 0.1,
+        envMapIntensity: 1.32,
       }),
     );
 
     const matObsidian = trackMat(
-      new THREE.MeshPhysicalMaterial({
+      new THREE.MeshStandardMaterial({
         color: '#111827',
-        metalness: 0.84,
-        roughness: 0.24,
-        clearcoat: 0.9,
-        clearcoatRoughness: 0.1,
+        metalness: 0.86,
+        roughness: 0.22,
+        envMapIntensity: 1.18,
       }),
     );
 
     const matCobalt = trackMat(
-      new THREE.MeshPhysicalMaterial({
+      new THREE.MeshStandardMaterial({
         color: '#1D4ED8',
-        metalness: 0.78,
-        roughness: 0.2,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.08,
-        iridescence: 0.55,
-        iridescenceIOR: 1.35,
+        metalness: 0.8,
+        roughness: 0.19,
+        envMapIntensity: 1.28,
       }),
     );
 
-    // Single-pass iridescent optical glass (2x faster than transmission pass, brighter on light studio!)
+    // Lightweight iridescent optical glass (no double-pass transmission or stacked clearcoat)
     const matIridescentGlass = trackMat(
       new THREE.MeshPhysicalMaterial({
         color: '#DCEBFF',
-        metalness: 0.12,
-        roughness: 0.05,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.04,
-        iridescence: 1.0,
-        iridescenceIOR: 1.4,
-        iridescenceThicknessRange: [180, 520],
-        envMapIntensity: 1.55,
+        metalness: 0.14,
+        roughness: 0.08,
+        iridescence: 0.85,
+        iridescenceIOR: 1.38,
+        iridescenceThicknessRange: [180, 480],
+        envMapIntensity: 1.45,
         transparent: true,
-        opacity: 0.52,
+        opacity: 0.5,
         depthWrite: false,
       }),
     );
 
     const matPearl = trackMat(
-      new THREE.MeshPhysicalMaterial({
+      new THREE.MeshStandardMaterial({
         color: '#FAF7F2',
-        metalness: 0.22,
-        roughness: 0.2,
-        clearcoat: 1.0,
-        iridescence: 0.85,
-        iridescenceIOR: 1.3,
-        iridescenceThicknessRange: [140, 420],
+        metalness: 0.24,
+        roughness: 0.19,
+        envMapIntensity: 1.22,
       }),
     );
 
     const matWarmCopper = trackMat(
-      new THREE.MeshPhysicalMaterial({
+      new THREE.MeshStandardMaterial({
         color: '#EA580C',
         metalness: 0.88,
-        roughness: 0.22,
-        clearcoat: 0.85,
+        roughness: 0.2,
+        envMapIntensity: 1.2,
       }),
     );
 
@@ -363,14 +353,14 @@ export function StudioWorld3D({
     heroGroup.add(arrowMesh);
 
     const heroRingOuter = new THREE.Mesh(
-      trackGeo(new THREE.TorusGeometry(3.8, 0.048, 18, 76)),
+      trackGeo(new THREE.TorusGeometry(3.8, 0.048, 12, 52)),
       matChrome,
     );
     heroRingOuter.rotation.set(Math.PI * 0.36, 0.25, 0);
     heroGroup.add(heroRingOuter);
 
     const heroRingInner = new THREE.Mesh(
-      trackGeo(new THREE.TorusGeometry(3.15, 0.032, 16, 68)),
+      trackGeo(new THREE.TorusGeometry(3.15, 0.032, 10, 46)),
       matWarmCopper,
     );
     heroRingInner.rotation.set(-Math.PI * 0.32, 0.48, 0.18);
@@ -407,7 +397,7 @@ export function StudioWorld3D({
     for (let i = 0; i < portalSpecs.length; i++) {
       const sp = portalSpecs[i];
       const mesh = new THREE.Mesh(
-        trackGeo(new THREE.TorusGeometry(sp.r, sp.tube, 16, 72)),
+        trackGeo(new THREE.TorusGeometry(sp.r, sp.tube, 12, 52)),
         sp.mat,
       );
       mesh.position.set(0, 0.15, sp.z);
@@ -433,12 +423,12 @@ export function StudioWorld3D({
       matCobalt,
     );
     const gyroA = new THREE.Mesh(
-      trackGeo(new THREE.TorusGeometry(1.75, 0.055, 14, 60)),
+      trackGeo(new THREE.TorusGeometry(1.75, 0.055, 10, 44)),
       matChrome,
     );
     gyroA.rotation.x = Math.PI * 0.42;
     const gyroB = new THREE.Mesh(
-      trackGeo(new THREE.TorusGeometry(2.05, 0.032, 12, 60)),
+      trackGeo(new THREE.TorusGeometry(2.05, 0.032, 10, 44)),
       matWarmCopper,
     );
     gyroB.rotation.y = Math.PI * 0.35;
@@ -450,15 +440,15 @@ export function StudioWorld3D({
     const tHack = new THREE.Group();
     tHack.position.set(3.7, 0.25, -23.5);
     const knot = new THREE.Mesh(
-      trackGeo(new THREE.TorusKnotGeometry(1.02, 0.25, 96, 16, 2, 3)),
+      trackGeo(new THREE.TorusKnotGeometry(1.02, 0.25, 64, 10, 2, 3)),
       matCobalt,
     );
     const knotOrb = new THREE.Mesh(
-      trackGeo(new THREE.SphereGeometry(0.55, 24, 24)),
+      trackGeo(new THREE.SphereGeometry(0.55, 16, 16)),
       matChrome,
     );
     const hackHalo = new THREE.Mesh(
-      trackGeo(new THREE.TorusGeometry(1.92, 0.04, 12, 60)),
+      trackGeo(new THREE.TorusGeometry(1.92, 0.04, 10, 44)),
       matPearl,
     );
     hackHalo.rotation.set(0.9, 0.4, 0);
@@ -470,22 +460,22 @@ export function StudioWorld3D({
     const tSwag = new THREE.Group();
     tSwag.position.set(-3.6, -0.05, -31.5);
     const lathePts: THREE.Vector2[] = [];
-    for (let i = 0; i <= 16; i++) {
-      const t = i / 16;
+    for (let i = 0; i <= 12; i++) {
+      const t = i / 12;
       const y = (t - 0.5) * 3.1;
       const r = Math.sin(t * Math.PI) * 1.05 + 0.02;
       lathePts.push(new THREE.Vector2(r, y));
     }
-    const capsuleGeo = trackGeo(new THREE.LatheGeometry(lathePts, 28));
+    const capsuleGeo = trackGeo(new THREE.LatheGeometry(lathePts, 20));
     const capsuleMesh = new THREE.Mesh(capsuleGeo, matPearl);
     capsuleMesh.rotation.z = 0.22;
     const collar = new THREE.Mesh(
-      trackGeo(new THREE.TorusGeometry(1.07, 0.095, 14, 52)),
+      trackGeo(new THREE.TorusGeometry(1.07, 0.095, 10, 40)),
       matWarmCopper,
     );
     collar.rotation.set(Math.PI / 2, 0.22, 0);
     const crownRing = new THREE.Mesh(
-      trackGeo(new THREE.TorusGeometry(1.55, 0.036, 12, 58)),
+      trackGeo(new THREE.TorusGeometry(1.55, 0.036, 10, 42)),
       matChrome,
     );
     crownRing.position.y = 0.85;
@@ -498,7 +488,7 @@ export function StudioWorld3D({
     const tBuild = new THREE.Group();
     tBuild.position.set(3.6, 0.15, -39.5);
     const centerSphere = new THREE.Mesh(
-      trackGeo(new THREE.SphereGeometry(0.66, 22, 22)),
+      trackGeo(new THREE.SphereGeometry(0.66, 16, 16)),
       matIridescentGlass,
     );
     tBuild.add(centerSphere);
@@ -581,7 +571,7 @@ export function StudioWorld3D({
         `,
         transparent: true,
         depthWrite: false,
-        side: THREE.DoubleSide,
+        side: THREE.FrontSide,
       }),
     );
 
@@ -601,13 +591,13 @@ export function StudioWorld3D({
     ]);
     scene.add(
       new THREE.Mesh(
-        trackGeo(new THREE.TubeGeometry(archCurveLeft, 72, 0.5, 10, false)),
+        trackGeo(new THREE.TubeGeometry(archCurveLeft, 44, 0.5, 8, false)),
         archShaderMat,
       ),
     );
     scene.add(
       new THREE.Mesh(
-        trackGeo(new THREE.TubeGeometry(archCurveRight, 72, 0.42, 10, false)),
+        trackGeo(new THREE.TubeGeometry(archCurveRight, 44, 0.42, 8, false)),
         archShaderMat,
       ),
     );
@@ -661,7 +651,7 @@ export function StudioWorld3D({
     // 6. ARCHITECTURAL PERSPECTIVE FLOOR (Blends seamlessly into Fog)
     // ------------------------------------------------------------------
     const floorTex = createGalleryFloorTexture();
-    floorTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    floorTex.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 4);
     textures.push(floorTex);
     const floorMesh = new THREE.Mesh(
       trackGeo(new THREE.PlaneGeometry(110, 140)),
@@ -713,16 +703,22 @@ export function StudioWorld3D({
     readyCbRef.current?.('compiled');
 
     // Pointer tracking + throttled raycasting against interactive 3D totems
+    let viewWidth = window.innerWidth;
+    let viewHeight = Math.max(window.innerHeight, 1);
+    let isNarrow = viewWidth < 768;
     let targetPtrX = 0;
     let targetPtrY = 0;
     let ptrX = 0;
     let ptrY = 0;
     let hoveredTotem: number | null = null;
     let lastRaycastTime = 0;
+    let smoothProgress = THREE.MathUtils.clamp(scrollProgressRef.current, 0, 1);
 
     const updateHit = (clientX: number, clientY: number): number | null => {
-      _pointerNdc.x = (clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
-      _pointerNdc.y = -(clientY / Math.max(window.innerHeight, 1)) * 2 + 1;
+      // Skip raycasting while far away in hero arrival or finale
+      if (smoothProgress < 0.22 || smoothProgress > 0.92) return null;
+      _pointerNdc.x = (clientX / viewWidth) * 2 - 1;
+      _pointerNdc.y = -(clientY / viewHeight) * 2 + 1;
       _raycaster.setFromCamera(_pointerNdc, camera);
       const hits = _raycaster.intersectObjects(hitProxies, false);
       if (hits.length > 0 && hits[0].distance < 22) {
@@ -733,8 +729,16 @@ export function StudioWorld3D({
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      targetPtrX = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
-      targetPtrY = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
+      targetPtrX = (e.clientX / viewWidth) * 2 - 1;
+      targetPtrY = (e.clientY / viewHeight) * 2 - 1;
+
+      if (smoothProgress < 0.22 || smoothProgress > 0.92) {
+        if (hoveredTotem !== null) {
+          hoveredTotem = null;
+          hoverCbRef.current?.(null);
+        }
+        return;
+      }
 
       const target = e.target as HTMLElement | null;
       if (target?.closest('a, button, input, aside, nav')) {
@@ -746,7 +750,7 @@ export function StudioWorld3D({
       }
 
       const now = performance.now();
-      if (now - lastRaycastTime < 42) return;
+      if (now - lastRaycastTime < 48) return;
       lastRaycastTime = now;
 
       const hit = updateHit(e.clientX, e.clientY);
@@ -757,6 +761,7 @@ export function StudioWorld3D({
     };
 
     const onWindowClick = (e: MouseEvent) => {
+      if (smoothProgress < 0.22 || smoothProgress > 0.92) return;
       const target = e.target as HTMLElement | null;
       if (target?.closest('a, button, input, aside, nav, .studio-sheet')) {
         return;
@@ -771,14 +776,15 @@ export function StudioWorld3D({
     window.addEventListener('click', onWindowClick);
 
     const onResize = () => {
-      const w = window.innerWidth;
-      const h = Math.max(window.innerHeight, 1);
-      camera.aspect = w / h;
+      viewWidth = window.innerWidth;
+      viewHeight = Math.max(window.innerHeight, 1);
+      isNarrow = viewWidth < 768;
+      camera.aspect = viewWidth / viewHeight;
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(
         isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5),
       );
-      renderer.setSize(w, h, false);
+      renderer.setSize(viewWidth, viewHeight, false);
     };
     window.addEventListener('resize', onResize, { passive: true });
 
@@ -799,8 +805,8 @@ export function StudioWorld3D({
 
     let frameId = 0;
     let disposed = false;
+    let warmFrameCount = 0;
     let firstFrameEmitted = false;
-    let smoothProgress = THREE.MathUtils.clamp(scrollProgressRef.current, 0, 1);
     let smoothVel = 0;
     let lastTime = performance.now();
 
@@ -873,8 +879,7 @@ export function StudioWorld3D({
         _camPos.y += 0.35;
       }
 
-      // Mobile slight pullback for cleaner framing
-      const isNarrow = window.innerWidth < 768;
+      // Mobile slight pullback for cleaner framing (cached resize flag)
       if (isNarrow) {
         _camPos.z += 2.2 * (1 - smoothProgress * 0.65);
         _camPos.x *= 0.45;
@@ -892,10 +897,10 @@ export function StudioWorld3D({
       camera.position.copy(_currentPos);
       camera.lookAt(_currentTarget);
 
-      // Dynamic velocity-linked FOV warp (cinematic zoom feel on scroll!)
+      // Dynamic velocity-linked FOV warp (only recompute projection matrix on visible delta)
       const velBoost = Math.min(Math.abs(smoothVel) * 0.32, 13);
       const targetFov = (isNarrow ? 50 : 45) + velBoost;
-      if (Math.abs(camera.fov - targetFov) > 0.04) {
+      if (Math.abs(camera.fov - targetFov) > 0.15) {
         camera.fov = THREE.MathUtils.damp(camera.fov, targetFov, 5.0, dt);
         camera.updateProjectionMatrix();
       }
@@ -957,7 +962,8 @@ export function StudioWorld3D({
 
       renderer.render(scene, camera);
 
-      if (!firstFrameEmitted) {
+      warmFrameCount += 1;
+      if (!firstFrameEmitted && (warmFrameCount >= 2 || reducedMotion || isSoftwareGl)) {
         firstFrameEmitted = true;
         readyCbRef.current?.('frame');
       }
