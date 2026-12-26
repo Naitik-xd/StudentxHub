@@ -96,22 +96,28 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Velocity-reactive kinetic headline lean (updated via JS scroll velocity) */
-:root {
-  --scroll-skew: 0deg;
+/* Clean GPU-accelerated CSS marquee (zero JS rAF loops, zero layout reads!) */
+@keyframes studioMarqueeSlide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
-.kinetic-lean {
-  transform: skewY(var(--scroll-skew));
-  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
+.studio-marquee-track {
+  animation: studioMarqueeSlide 28s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kinetic-lean {
-    transform: none !important;
-    transition: none !important;
+  .studio-marquee-track {
+    animation: none;
   }
+}
+
+.kinetic-lean {
+  /* Intentionally clean & static for maximum readability and zero scroll lag */
 }
 
 h1,

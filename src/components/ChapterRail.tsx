@@ -24,14 +24,17 @@ export function ChapterRail({
   const [collapsed, setCollapsed] = useState(false);
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-5 z-30 flex flex-col items-center px-4">
+    <div
+      className="pointer-events-none fixed inset-x-0 bottom-3 z-30 flex flex-col items-center px-3 sm:bottom-5 sm:px-4"
+      style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+    >
       <div className="pointer-events-auto flex flex-col items-center">
         <button
           type="button"
           onClick={() => setCollapsed((c) => !c)}
           aria-expanded={!collapsed}
           aria-label={collapsed ? 'Show chapter rail' : 'Hide chapter rail'}
-          className="mb-1.5 inline-flex items-center gap-1 rounded-full border border-[rgba(10,13,20,0.1)] bg-[rgba(255,255,255,0.88)] px-2.5 py-0.5 text-[11px] font-medium text-[#464E62] transition-colors hover:text-[#0A0D14] lg:px-3.5 lg:py-1 lg:text-xs"
+          className="mb-1.5 inline-flex items-center gap-1 rounded-full border border-[rgba(10,13,20,0.12)] bg-[#FFFFFF] px-2.5 py-0.5 text-[11px] font-medium text-[#464E62] transition-colors hover:text-[#0A0D14] lg:px-3.5 lg:py-1 lg:text-xs"
         >
           <span>{collapsed ? 'Chapters' : 'Hide'}</span>
           {collapsed ? (
@@ -44,7 +47,7 @@ export function ChapterRail({
         {!collapsed && (
           <nav
             aria-label="Scene chapters"
-            className="flex flex-col items-stretch overflow-hidden rounded-full border border-[rgba(10,13,20,0.1)] bg-[rgba(255,255,255,0.92)] shadow-[0_14px_40px_-16px_rgba(10,13,20,0.22)]"
+            className="flex flex-col items-stretch overflow-hidden rounded-full border border-[rgba(10,13,20,0.12)] bg-[#FFFFFF] shadow-[0_10px_28px_-12px_rgba(10,13,20,0.18)]"
           >
             <div className="flex items-center gap-1 px-2 py-1.5 sm:gap-2 sm:px-3 lg:gap-2.5 lg:px-4 lg:py-2">
               {CHAPTERS.map((ch) => {

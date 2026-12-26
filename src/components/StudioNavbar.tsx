@@ -23,13 +23,11 @@ export function StudioNavbar({
 }: StudioNavbarProps) {
   return (
     <header
-      className="fixed inset-x-0 top-0 z-30 transition-colors duration-300"
+      className="fixed inset-x-0 top-0 z-40 transition-colors duration-200"
       style={{
-        backgroundColor: scrolled
-          ? 'rgba(244, 245, 248, 0.86)'
-          : 'transparent',
+        backgroundColor: scrolled ? '#F4F5F8' : 'rgba(244, 245, 248, 0.72)',
         borderBottom: scrolled
-          ? '1px solid rgba(10, 13, 20, 0.08)'
+          ? '1px solid rgba(10, 13, 20, 0.1)'
           : '1px solid transparent',
       }}
     >

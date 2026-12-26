@@ -6,7 +6,6 @@ import {
   ChevronDown,
   Copy,
   Heart,
-  X,
 } from 'lucide-react';
 import {
   CREATOR_NAME,
@@ -14,7 +13,6 @@ import {
   DISCORD_INVITE_URL,
   SAFETY_FAQS,
 } from './data/hubData';
-import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { StudioWorld3D } from './components/StudioWorld3D';
 import { StudioNavbar, type ChapterId } from './components/StudioNavbar';
 import { ChapterRail } from './components/ChapterRail';
@@ -24,7 +22,6 @@ import {
   StudioPreloader,
   type LoadMilestones,
 } from './components/StudioPreloader';
-import { MagneticCursor } from './components/MagneticCursor';
 import { KineticMarquee } from './components/KineticMarquee';
 
 const GALLERY_BEATS = [
@@ -79,19 +76,14 @@ const CHAPTER_ORDER: ChapterId[] = [
 ];
 
 export function App() {
-  useSmoothScroll();
-
   const scrollProgressRef = useRef(0);
   const scrollVelocityRef = useRef(0);
-  const introStartedRef = useRef(false);
   const progressBarRef = useRef<HTMLDivElement>(null);
 
   const [activeChapter, setActiveChapter] = useState<ChapterId>('arrival');
   const [scrolled, setScrolled] = useState(false);
   const [openFaqIds, setOpenFaqIds] = useState<string[]>([SAFETY_FAQS[0].id]);
   const [copiedInvite, setCopiedInvite] = useState(false);
-  const [hoveredTotem, setHoveredTotem] = useState<number | null>(null);
-  const [selectedTotem, setSelectedTotem] = useState<number | null>(null);
   const [deckChannelId, setDeckChannelId] = useState('unstop-and-quizzes');
   const [milestones, setMilestones] = useState<LoadMilestones>({
     fonts: false,
@@ -102,7 +94,7 @@ export function App() {
   });
 
   const handleRevealStart = useCallback(() => {
-    introStartedRef.current = true;
+    // hook kept for clean preloader transition symmetry
   }, []);
 
   const handleReadyStage = useCallback(
@@ -118,10 +110,9 @@ export function App() {
     [],
   );
 
-  // Preload & decode webfonts + key visual assets before curtain parts
+  // Load webfonts quickly without blocking entry
   useEffect(() => {
     let active = true;
-
     const loadFonts = async () => {
       try {
         if (document.fonts?.ready) {
@@ -130,35 +121,11 @@ export function App() {
       } catch {
         /* ignore */
       }
-      if (active) setMilestones((prev) => ({ ...prev, fonts: true }));
+      if (active) {
+        setMilestones((prev) => ({ ...prev, fonts: true, images: true }));
+      }
     };
-
-    const loadImages = async () => {
-      const urls = ['/assets/aistudio/white_7058f994.png', '/logo-512.png'];
-      await Promise.allSettled(
-        urls.map(
-          (src) =>
-            new Promise<void>((resolve) => {
-              const img = new Image();
-              img.decoding = 'async';
-              img.onload = () => {
-                if (typeof img.decode === 'function') {
-                  img.decode().catch(() => {}).finally(() => resolve());
-                } else {
-                  resolve();
-                }
-              };
-              img.onerror = () => resolve();
-              img.src = src;
-            }),
-        ),
-      );
-      if (active) setMilestones((prev) => ({ ...prev, images: true }));
-    };
-
     loadFonts();
-    loadImages();
-
     return () => {
       active = false;
     };
@@ -176,13 +143,16 @@ export function App() {
     }
   }, []);
 
-  // Track continuous scroll progress, velocity, and kinetic headline lean (zero layout thrash & zero per-pixel React state churn)
+  // Native compositor scroll listener feeding progress + velocity refs to 3D ring tunnel (zero lag!)
   useEffect(() => {
+    let chapterOffsets: { id: ChapterId; top: number }[] = [];
+    let maxScroll = 1;
+    let lastScrolled = false;
+    let lastChapter: ChapterId = 'arrival';
     let lastScrollY = window.scrollY;
     let lastTime = performance.now();
     let decayTimer = 0;
-    let chapterOffsets: { id: ChapterId; top: number }[] = [];
-    let maxScroll = 1;
+    let ticking = false;
 
     const measureLayout = () => {
       maxScroll = Math.max(
@@ -195,35 +165,25 @@ export function App() {
       });
     };
 
-    let lastScrolled = false;
-    let lastChapter: ChapterId = 'arrival';
-
-    const handleScroll = () => {
+    const update = () => {
+      ticking = false;
       const now = performance.now();
       const y = window.scrollY;
       const progress = Math.min(Math.max(y / maxScroll, 0), 1);
       const dt = Math.max((now - lastTime) / 1000, 0.008);
-      const rawVel = (y - lastScrollY) / dt / 160;
-      const clampedVel = Math.max(Math.min(rawVel, 40), -40);
+      const rawVel = (y - lastScrollY) / dt / 170;
+      const clampedVel = Math.max(Math.min(rawVel, 38), -38);
 
       scrollProgressRef.current = progress;
       scrollVelocityRef.current = clampedVel;
       lastScrollY = y;
       lastTime = now;
 
-      // Update ChapterRail bar directly via GPU transform (zero React re-renders!)
       if (progressBarRef.current) {
         progressBarRef.current.style.transform = `scaleX(${Math.max(0.02, progress)})`;
       }
 
-      // Subtle kinetic lean on velocity-reactive display lines
-      const skewDeg = Math.max(Math.min(clampedVel * 0.14, 3.2), -3.2);
-      document.documentElement.style.setProperty(
-        '--scroll-skew',
-        `${skewDeg.toFixed(2)}deg`,
-      );
-
-      const nextScrolled = y > 28;
+      const nextScrolled = y > 24;
       if (nextScrolled !== lastScrolled) {
         lastScrolled = nextScrolled;
         setScrolled(nextScrolled);
@@ -242,25 +202,31 @@ export function App() {
       window.clearTimeout(decayTimer);
       decayTimer = window.setTimeout(() => {
         scrollVelocityRef.current = 0;
-        document.documentElement.style.setProperty('--scroll-skew', '0deg');
       }, 95);
     };
 
-    const handleResize = () => {
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    const onResize = () => {
       measureLayout();
-      handleScroll();
+      update();
     };
 
     measureLayout();
-    handleScroll();
-    const remeasureTimer = window.setTimeout(measureLayout, 600);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleResize, { passive: true });
+    update();
+    const remeasure = window.setTimeout(measureLayout, 600);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
     return () => {
       window.clearTimeout(decayTimer);
-      window.clearTimeout(remeasureTimer);
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleResize);
+      window.clearTimeout(remeasure);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
     };
   }, []);
 
@@ -280,7 +246,6 @@ export function App() {
   const handleInspectChannel = useCallback(
     (channelId: string) => {
       setDeckChannelId(channelId);
-      setSelectedTotem(null);
       handleJump('channels');
     },
     [handleJump],
@@ -300,27 +265,18 @@ export function App() {
     );
   }, []);
 
-  const activeTotemData =
-    selectedTotem !== null ? GALLERY_BEATS[selectedTotem] : null;
-
   return (
     <div className="relative min-h-screen text-[#0A0D14]">
-      {/* Next-level real-asset 0-100% split-curtain preloader */}
+      {/* Fast, zero-lag fade preloader */}
       <StudioPreloader
         milestones={milestones}
         onRevealStart={handleRevealStart}
       />
 
-      {/* Desktop magnetic trailing cursor */}
-      <MagneticCursor externalLabel={hoveredTotem !== null ? 'EXPLORE' : null} />
-
-      {/* Fixed full-viewport sunlit 3D WebGL experience with clickable totems */}
+      {/* Silky-smooth 3D fly-through portal ring tunnel */}
       <StudioWorld3D
         scrollProgressRef={scrollProgressRef}
         scrollVelocityRef={scrollVelocityRef}
-        introStartedRef={introStartedRef}
-        onHoverTotem={setHoveredTotem}
-        onSelectTotem={setSelectedTotem}
         onReadyStage={handleReadyStage}
       />
 
@@ -336,55 +292,6 @@ export function App() {
         onJump={handleJump}
       />
 
-      {/* #3 Floating 3D Totem Inspector Card (opens on click of any 3D sculpture) */}
-      {activeTotemData && (
-        <aside
-          aria-live="polite"
-          className="studio-sheet fixed right-5 bottom-24 z-40 w-[min(330px,calc(100vw-2.5rem))] rounded-2xl p-5 sm:right-8 lg:w-[390px] lg:p-6"
-        >
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <p className="font-mono-index text-[11px] font-medium text-[#1D4ED8] lg:text-xs">
-                {activeTotemData.num} / {activeTotemData.kicker}
-              </p>
-              <h3 className="font-display mt-1 text-lg font-extrabold tracking-[-0.025em] text-[#05070B] lg:text-xl">
-                {activeTotemData.title}{' '}
-                <span className="font-modern-accent">
-                  {activeTotemData.italic}
-                </span>
-              </h3>
-            </div>
-            <button
-              type="button"
-              onClick={() => setSelectedTotem(null)}
-              aria-label="Close preview"
-              data-cursor="CLOSE"
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[rgba(10,13,20,0.12)] text-[#464E62] transition-colors hover:bg-[#0A0D14] hover:text-white lg:h-8 lg:w-8"
-            >
-              <X className="h-3.5 w-3.5 lg:h-4 lg:w-4" />
-            </button>
-          </div>
-          <p className="mt-2.5 text-xs leading-relaxed text-[#334155] lg:text-sm">
-            {activeTotemData.copy}
-          </p>
-          <div className="mt-4 flex items-center justify-between gap-3">
-            <span className="font-mono-index truncate text-[10.5px] text-[#64748B] lg:text-xs">
-              #{activeTotemData.channelId}
-            </span>
-            <button
-              type="button"
-              onClick={() => handleInspectChannel(activeTotemData.channelId)}
-              data-cursor="VIEW"
-              className="studio-btn-primary inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-[11.5px] font-semibold lg:h-9 lg:px-4 lg:text-[13px]"
-            >
-              <span>Preview room</span>
-              <ArrowRight className="h-3 w-3 lg:h-3.5 lg:w-3.5" />
-            </button>
-          </div>
-        </aside>
-      )}
-
-      {/* Semantic HTML layer floating effortlessly over open 3D space */}
       <main className="relative z-10">
         {/* CHAPTER 01: HERO ARRIVAL */}
         <section
@@ -404,13 +311,13 @@ export function App() {
           </p>
 
           <div className="studio-veil-center mx-auto my-auto flex max-w-4xl flex-col items-center py-8 lg:max-w-5xl xl:max-w-6xl">
-            <h1 className="font-display kinetic-lean text-[clamp(2.8rem,8.2vw,7.4rem)] leading-[0.95] font-extrabold tracking-[-0.045em] text-[#05070B]">
+            <h1 className="font-display text-[clamp(2.7rem,8.2vw,7.2rem)] leading-[0.95] font-extrabold tracking-[-0.045em] text-[#05070B]">
               Grow{' '}
               <span className="font-modern-accent">together.</span>
               <span className="mt-1 block">Never hunt alone.</span>
             </h1>
 
-            <p className="mt-6 max-w-lg text-[15.5px] leading-relaxed font-medium text-[#1F2737] sm:text-[18px] lg:mt-8 lg:max-w-2xl lg:text-[21.5px]">
+            <p className="mt-6 max-w-lg text-[15.5px] leading-relaxed font-medium text-[#1F2737] sm:text-[18px] lg:mt-8 lg:max-w-2xl lg:text-[21px]">
               Your free school &amp; college students opportunity finder in India —
               daily Unstop quizzes, hackathons, olympiads, and verified perks with
               zero spam.
@@ -421,7 +328,6 @@ export function App() {
                 href={DISCORD_INVITE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                data-cursor="JOIN"
                 className="studio-btn-primary inline-flex h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-semibold lg:h-14 lg:px-9 lg:text-[16px]"
               >
                 <span>Join Free on Discord</span>
@@ -431,7 +337,6 @@ export function App() {
               <button
                 type="button"
                 onClick={() => handleJump('signal')}
-                data-cursor="GO"
                 className="studio-btn-ghost inline-flex h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-6 text-sm font-semibold lg:h-14 lg:px-8 lg:text-[16px]"
               >
                 <span>Scroll to explore</span>
@@ -440,7 +345,6 @@ export function App() {
             </div>
           </div>
 
-          {/* Minimal animated vertical scroll cue */}
           <div className="hidden flex-col items-center gap-2 sm:flex">
             <div className="relative h-9 w-[1.5px] overflow-hidden bg-[rgba(10,13,20,0.14)]">
               <div className="studio-cue-runner absolute inset-x-0 top-0 h-5 bg-[#0A0D14]" />
@@ -451,13 +355,13 @@ export function App() {
         {/* CHAPTER 02: PORTAL FLY-THROUGH */}
         <section
           id="signal"
-          className="flex min-h-[120svh] items-center justify-center px-6 py-24 text-center sm:px-10"
+          className="flex min-h-[115svh] items-center justify-center px-6 py-24 text-center sm:px-10"
         >
           <RevealBlock className="studio-veil-center mx-auto max-w-4xl lg:max-w-5xl">
             <p className="font-mono-index text-xs font-medium text-[#1D4ED8] lg:text-[14px]">
               02 / The signal
             </p>
-            <h2 className="font-display kinetic-lean mt-4 text-[clamp(2.35rem,6.4vw,5.8rem)] leading-[1.0] font-extrabold tracking-[-0.042em] text-[#05070B]">
+            <h2 className="font-display mt-4 text-[clamp(2.3rem,6.2vw,5.6rem)] leading-[1.0] font-extrabold tracking-[-0.042em] text-[#05070B]">
               One quiet feed.
               <span className="font-modern-accent mt-1 block">
                 Not ten noisy groups.
@@ -481,27 +385,29 @@ export function App() {
           </RevealBlock>
         </section>
 
-        {/* #5 Velocity-reactive tilted kinetic marquee band */}
-        <KineticMarquee scrollVelocityRef={scrollVelocityRef} />
+        {/* Pure CSS GPU marquee (never bleeds behind solid navbar) */}
+        <KineticMarquee />
 
-        {/* CHAPTER 03: 3D SCULPTURE GALLERY — Click any 3D sculpture! */}
+        {/* CHAPTER 03: FLOATING SCROLL BEATS FRAMED INSIDE THE RING TUNNEL */}
         <section id="gallery" className="px-6 py-10 sm:px-10">
-          {GALLERY_BEATS.map((beat, idx) => (
+          {GALLERY_BEATS.map((beat) => (
             <div
               key={beat.num}
-              className={`mx-auto flex min-h-[82svh] max-w-6xl items-center py-16 xl:max-w-7xl ${
-                beat.side === 'right' ? 'justify-end' : 'justify-start'
+              className={`mx-auto flex min-h-[78svh] max-w-6xl items-center py-14 xl:max-w-7xl ${
+                beat.side === 'right'
+                  ? 'justify-center md:justify-end'
+                  : 'justify-center md:justify-start'
               }`}
             >
               <RevealBlock
-                className={`studio-veil-side w-full max-w-md lg:max-w-xl ${
-                  beat.side === 'right' ? 'md:text-right' : 'text-left'
+                className={`studio-veil-side w-full max-w-md text-center lg:max-w-xl ${
+                  beat.side === 'right' ? 'md:text-right' : 'md:text-left'
                 }`}
               >
                 <p className="font-mono-index text-xs font-medium text-[#1D4ED8] lg:text-[14px]">
                   {beat.num} / {beat.kicker}
                 </p>
-                <h2 className="font-display kinetic-lean mt-3 text-[clamp(2.05rem,4.5vw,4.15rem)] leading-[1.02] font-extrabold tracking-[-0.04em] text-[#05070B]">
+                <h2 className="font-display mt-3 text-[clamp(2.05rem,4.5vw,4.1rem)] leading-[1.02] font-extrabold tracking-[-0.04em] text-[#05070B]">
                   {beat.title}{' '}
                   <span className="font-modern-accent block">
                     {beat.italic}
@@ -511,17 +417,16 @@ export function App() {
                   {beat.copy}
                 </p>
                 <div
-                  className={`mt-5 flex flex-wrap items-center gap-3 lg:mt-6 ${
-                    beat.side === 'right' ? 'md:justify-end' : 'justify-start'
+                  className={`mt-5 flex flex-wrap items-center justify-center gap-3 lg:mt-6 ${
+                    beat.side === 'right' ? 'md:justify-end' : 'md:justify-start'
                   }`}
                 >
                   <button
                     type="button"
-                    onClick={() => setSelectedTotem(idx)}
-                    data-cursor="VIEW"
-                    className="font-mono-index text-[11.5px] font-semibold text-[#1D4ED8] underline decoration-[rgba(29,78,216,0.3)] underline-offset-4 transition-colors hover:text-[#05070B] hover:decoration-[#05070B] lg:text-[14px]"
+                    onClick={() => handleInspectChannel(beat.channelId)}
+                    className="font-mono-index text-[12px] font-semibold text-[#1D4ED8] underline decoration-[rgba(29,78,216,0.3)] underline-offset-4 transition-colors hover:text-[#05070B] hover:decoration-[#05070B] lg:text-[14px]"
                   >
-                    Inspect 3D track
+                    Preview room
                   </button>
                   <span className="text-[#94A3B8]" aria-hidden="true">
                     ·
@@ -544,13 +449,13 @@ export function App() {
             <p className="font-mono-index text-xs font-medium text-[#1D4ED8] lg:text-[14px]">
               04 / Inside the server
             </p>
-            <h2 className="font-display kinetic-lean mt-3 text-[clamp(2rem,4.6vw,4.1rem)] leading-[1.04] font-extrabold tracking-[-0.04em] text-[#05070B]">
+            <h2 className="font-display mt-3 text-[clamp(2rem,4.6vw,4.1rem)] leading-[1.04] font-extrabold tracking-[-0.04em] text-[#05070B]">
               Walk the rooms{' '}
               <span className="font-modern-accent">before you join.</span>
             </h2>
           </RevealBlock>
 
-          <RevealBlock delayMs={80}>
+          <RevealBlock delayMs={60}>
             <StudioChannelDeck
               channelId={deckChannelId}
               onChannelChange={setDeckChannelId}
@@ -578,7 +483,7 @@ export function App() {
                   </p>
                 </div>
 
-                <div className="divide-y divide-[rgba(10,13,20,0.1)] border-y border-[rgba(10,13,20,0.1)] bg-[rgba(255,255,255,0.9)] px-5 sm:px-7 lg:col-span-8 lg:px-8">
+                <div className="divide-y divide-[rgba(10,13,20,0.1)] border-y border-[rgba(10,13,20,0.1)] bg-[rgba(255,255,255,0.92)] px-5 sm:px-7 lg:col-span-8 lg:px-8">
                   {SAFETY_FAQS.map((faq) => {
                     const isOpen = openFaqIds.includes(faq.id);
                     return (
@@ -650,7 +555,6 @@ export function App() {
                     href={CREATOR_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-cursor="VISIT"
                     className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A0D14] underline decoration-[rgba(10,13,20,0.3)] underline-offset-4 transition-colors hover:text-[#1D4ED8] hover:decoration-[#1D4ED8] lg:text-[16px]"
                   >
                     <span>na1t1k.vercel.app</span>
@@ -662,7 +566,7 @@ export function App() {
 
             {/* Grand Finale CTA */}
             <RevealBlock className="studio-veil-center flex flex-col items-center pt-10 text-center">
-              <h2 className="font-display kinetic-lean text-[clamp(2.7rem,7vw,6.2rem)] leading-[0.96] font-extrabold tracking-[-0.045em] text-[#05070B]">
+              <h2 className="font-display text-[clamp(2.7rem,7vw,6.2rem)] leading-[0.96] font-extrabold tracking-[-0.045em] text-[#05070B]">
                 Ready to{' '}
                 <span className="font-modern-accent">begin?</span>
               </h2>
@@ -675,7 +579,6 @@ export function App() {
                   href={DISCORD_INVITE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-cursor="JOIN"
                   className="studio-btn-primary inline-flex h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-8 text-sm font-semibold lg:h-14 lg:px-10 lg:text-[16px]"
                 >
                   <span>Join Student X Hub</span>
@@ -685,7 +588,6 @@ export function App() {
                 <button
                   type="button"
                   onClick={handleCopyInvite}
-                  data-cursor="COPY"
                   className="studio-btn-ghost inline-flex h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-6 text-sm font-semibold lg:h-14 lg:px-8 lg:text-[16px]"
                 >
                   {copiedInvite ? (
@@ -707,7 +609,7 @@ export function App() {
       </main>
 
       {/* Quiet minimal footer */}
-      <footer className="relative z-10 border-t border-[rgba(10,13,20,0.08)] bg-[rgba(246,243,236,0.92)] px-6 py-8 pb-24 sm:px-10 sm:pb-24">
+      <footer className="relative z-10 border-t border-[rgba(10,13,20,0.08)] bg-[rgba(246,243,236,0.95)] px-6 py-8 pb-24 sm:px-10 sm:pb-24">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 text-xs text-[#464E62] sm:flex-row sm:items-center lg:text-[14.5px] xl:max-w-[1380px]">
           <p className="inline-flex flex-wrap items-center gap-1.5">
             <span>Made with</span>
