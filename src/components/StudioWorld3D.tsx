@@ -840,13 +840,26 @@ export function StudioWorld3D({
         return;
       }
 
-      const dt = Math.min((now - lastTime) / 1000, 0.08);
-      lastTime = now;
-      const t = now * 0.001;
+      const safeNow = Number.isFinite(now) ? now : performance.now();
+      const dt = Math.max(0, Math.min((safeNow - lastTime) / 1000, 0.08));
+      lastTime = safeNow;
+      const t = safeNow * 0.001;
 
-      const rawProgress = THREE.MathUtils.clamp(scrollProgressRef.current, 0, 1);
-      smoothProgress = THREE.MathUtils.damp(smoothProgress, rawProgress, 4.6, dt);
-      smoothVel = THREE.MathUtils.damp(smoothVel, scrollVelocityRef.current, 5.2, dt);
+      const rawVal = Number.isFinite(scrollProgressRef.current)
+        ? scrollProgressRef.current
+        : 0;
+      const rawProgress = THREE.MathUtils.clamp(rawVal, 0, 1);
+      smoothProgress = THREE.MathUtils.clamp(
+        THREE.MathUtils.damp(smoothProgress, rawProgress, 4.6, dt),
+        0,
+        1,
+      );
+      if (!Number.isFinite(smoothProgress)) smoothProgress = rawProgress;
+
+      const rawVel = Number.isFinite(scrollVelocityRef.current)
+        ? scrollVelocityRef.current
+        : 0;
+      smoothVel = THREE.MathUtils.damp(smoothVel, rawVel, 5.2, dt);
 
       ptrX = THREE.MathUtils.damp(ptrX, targetPtrX, 3.6, dt);
       ptrY = THREE.MathUtils.damp(ptrY, targetPtrY, 3.6, dt);
@@ -889,8 +902,11 @@ export function StudioWorld3D({
 
       // Morph sunlit studio background & fog smoothly across chapters
       const scaled = smoothProgress * (CHAPTER_BG.length - 1);
-      const i0 = Math.min(Math.floor(scaled), CHAPTER_BG.length - 2);
-      const frac = scaled - i0;
+      const i0 = Math.max(
+        0,
+        Math.min(Math.floor(scaled), CHAPTER_BG.length - 2),
+      );
+      const frac = THREE.MathUtils.clamp(scaled - i0, 0, 1);
       _bgColor.copy(CHAPTER_BG[i0]).lerp(CHAPTER_BG[i0 + 1], frac);
       (scene.background as THREE.Color).copy(_bgColor);
       if (scene.fog) scene.fog.color.copy(_bgColor);
