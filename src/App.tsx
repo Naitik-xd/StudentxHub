@@ -566,6 +566,50 @@ export function App() {
                   </a>
                 </div>
               </div>
+
+              {/* Official Community Partner — Btecky */}
+              <div className="studio-veil-center mt-10 flex flex-col items-start gap-7 border-t border-[rgba(10,13,20,0.08)] pt-10 sm:flex-row sm:items-center sm:gap-10 lg:mt-12 lg:gap-12 lg:pt-12">
+                <a
+                  href="https://btecky.tech"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit Btecky website"
+                  className="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl border border-[rgba(10,13,20,0.14)] bg-[#171717] p-1.5 transition-opacity hover:opacity-90 sm:h-32 sm:w-32 lg:h-36 lg:w-36"
+                >
+                  <img
+                    src="/assets/aistudio/IMG_318bae86-9830-407e-957f-5d0dce716554_256a4672.jpg"
+                    alt="Btecky — Official Community Partner of Student X Hub"
+                    width={144}
+                    height={144}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-contain"
+                  />
+                </a>
+
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-medium text-[#334155] lg:text-[14px]">
+                    Official Community Partner
+                  </p>
+                  <h3 className="font-display mt-1.5 text-2xl font-extrabold tracking-[-0.03em] text-[#05070B] sm:text-3xl lg:text-4xl">
+                    Btecky
+                  </h3>
+                  <p className="mt-2 max-w-xl text-sm leading-relaxed font-medium text-[#334155] sm:text-[15px] lg:mt-3 lg:max-w-2xl lg:text-[18px]">
+                    Student opportunities YouTube channel &amp; website —
+                    partnering with Student X Hub on community events including
+                    AI Pulse 2026.
+                  </p>
+                  <a
+                    href="https://btecky.tech"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A0D14] underline decoration-[rgba(10,13,20,0.3)] underline-offset-4 transition-colors hover:text-[#1D4ED8] hover:decoration-[#1D4ED8] lg:text-[16px]"
+                  >
+                    <span>btecky.tech</span>
+                    <ArrowUpRight className="h-4 w-4 lg:h-[18px] lg:w-[18px]" />
+                  </a>
+                </div>
+              </div>
             </RevealBlock>
 
             {/* Grand Finale CTA */}
